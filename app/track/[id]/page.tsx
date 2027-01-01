@@ -27,7 +27,7 @@ export default function TrackPage() {
   }
   if (error) return (
     <div className="mx-auto max-w-xl px-4 py-14"><div className="card p-8 text-center">
-      <h1 className="text-2xl font-extrabold text-civic-text">Complaint not found</h1>
+      <h1 className="text-2xl font-extrabold text-white">Complaint not found</h1>
       <p className="mt-2 text-civic-dim">{error}</p>
       <Link href="/track" className="btn-primary mt-5">Track another complaint</Link>
     </div></div>
@@ -44,15 +44,15 @@ export default function TrackPage() {
     <div className="mx-auto max-w-4xl px-4 py-8">
       <Link href="/issues" className="text-sm font-bold text-civic-blue hover:underline">← Back to public issues</Link>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="font-mono font-bold text-civic-navy">{c.id}</span>
+        <span className="font-mono font-bold text-white">{c.id}</span>
         <StatusBadge status={c.status} /><PriorityBadge priority={c.priority} />
         <span className="chip bg-civic-navy text-civic-yellow">DEMO</span>
       </div>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-civic-text">{c.title}</h1>
+      <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-civic-text">{c.title}</h1>
       <p className="mt-1 text-sm text-civic-dim">{c.category}{c.subcategory ? ` · ${c.subcategory}` : ""} · Submitted {formatDate(c.createdAt)} ({timeAgo(c.createdAt)}) · Reported by {c.reporterName}</p>
 
       {(c.status === "Rejected" || c.status === "Reopened") ? (
-        <p className="mt-6 rounded-[14px] border border-amber-300 bg-amber-50 p-4 font-semibold text-amber-900">This complaint is currently {c.status}. See the timeline below for details.</p>
+        <p className="mt-6 rounded-[14px] border border-amber-500/40 bg-amber-500/10 p-4 font-semibold text-amber-200">This complaint is currently {c.status}. See the timeline below for details.</p>
       ) : (
         <div className="card mt-6 overflow-x-auto p-6">
           <ol className="flex min-w-[560px] items-start">
@@ -79,7 +79,7 @@ export default function TrackPage() {
         </div>
         {(c.images?.length > 0 || c.resolutionImages?.length > 0) && (
           <div className="mt-6">
-            <h2 className="font-extrabold text-civic-text">Evidence — before &amp; after</h2>
+            <h2 className="font-extrabold text-white">Evidence — before &amp; after</h2>
             <div className="mt-3 flex flex-wrap gap-3">
               {(c.images || []).map((src: string, i: number) => (
                 <figure key={`b${i}`} className="relative">
@@ -100,7 +100,7 @@ export default function TrackPage() {
         )}
         {typeof c.lat === "number" && typeof c.lng === "number" && (
           <div className="mt-6">
-            <h2 className="font-extrabold text-civic-text">Location</h2>
+            <h2 className="font-extrabold text-white">Location</h2>
             <div className="mt-3"><PublicMap complaints={[c]} /></div>
             <p className="mt-2 text-xs text-civic-dim">Coordinates: {c.lat.toFixed(5)}, {c.lng.toFixed(5)}</p>
           </div>
@@ -112,7 +112,7 @@ export default function TrackPage() {
       </div>
 
       <div className="card mt-5 p-6">
-        <h2 className="text-lg font-extrabold text-civic-text">Tracking timeline</h2>
+        <h2 className="text-lg font-extrabold text-white">Tracking timeline</h2>
         <ul className="mt-4 space-y-4">
           {[...c.updates].reverse().map((u: any) => (
             <li key={u.id} className="relative border-l-2 border-civic-border pl-5">

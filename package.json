@@ -2,12 +2,13 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.45.4",
     "leaflet": "^1.9.4",
+    "lucide-react": "^0.462.0",
     "next": "^14.2.35",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-leaflet": "^4.2.1"
   },
-  "description": "CivicTrack \u2014 Public Grievance and Civic Issue Reporting System",
+  "description": "CivicTrack — Public Grievance and Civic Issue Reporting System",
   "devDependencies": {
     "@types/leaflet": "^1.9.12",
     "@types/node": "^20.14.0",

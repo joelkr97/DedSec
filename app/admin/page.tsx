@@ -117,47 +117,47 @@ export default function AdminPage() {
   ];
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <h1 className="text-3xl font-extrabold tracking-tight text-civic-text">{me?.role === "super_admin" ? "Super Admin Dashboard" : "Administrator Dashboard"}</h1>
-      <p className="text-slate-600">Signed in as {me?.name} ({me?.role === "super_admin" ? "Super Admin — sole owner" : "Administrator"}). {me?.role === "super_admin" ? "You have complete control. Your account is protected from demotion, suspension and deletion." : "Some actions (for example granting Super Admin) are reserved for the Super Admin."}</p>
-      {error && <p className="bg-red-50 text-red-700 p-3 rounded text-sm mt-4">{error}</p>}
+      <h1 className="text-2xl font-extrabold tracking-tight text-civic-text">{me?.role === "super_admin" ? "Super Admin Dashboard" : "Administrator Dashboard"}</h1>
+      <p className="text-civic-dim">Signed in as {me?.name} ({me?.role === "super_admin" ? "Super Admin — sole owner" : "Administrator"}). {me?.role === "super_admin" ? "You have complete control. Your account is protected from demotion, suspension and deletion." : "Some actions (for example granting Super Admin) are reserved for the Super Admin."}</p>
+      {error && <p className="bg-red-500/10 text-red-300 p-3 rounded text-sm mt-4">{error}</p>}
       {msg && <p className="bg-green-50 text-green-800 p-3 rounded text-sm mt-4">{msg}</p>}
       <div className="flex gap-2 mt-6 flex-wrap">
-        {tabs.map((t) => <button key={t.id} onClick={() => setTab(t.id)} className={`px-4 py-2 rounded ${tab === t.id ? "bg-navy-800 text-white" : "bg-white border"}`}>{t.label}</button>)}
+        {tabs.map((t) => <button key={t.id} onClick={() => setTab(t.id)} className={`px-4 py-2 rounded ${tab === t.id ? "bg-civic-navy text-white" : "bg-transparent border"}`}>{t.label}</button>)}
       </div>
 
       {tab === "overview" && st && (
         <div className="mt-6 space-y-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[["Total complaints", st.total], ["Resolved", st.resolved], ["In progress", st.inProgress], ["Resolution rate", `${st.resolutionRate}%`]].map(([l, v]) => (
-              <div key={l as string} className="bg-white rounded-xl border p-5 text-center"><p className="text-3xl font-bold">{v}</p><p className="text-sm text-slate-500">{l}</p></div>
+              <div key={l as string} className="bg-civic-card rounded-xl border p-5 text-center"><p className="text-2xl font-extrabold">{v}</p><p className="text-sm text-civic-dim">{l}</p></div>
             ))}
           </div>
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-white rounded-xl border p-5"><h3 className="font-bold">Complaints by category</h3><ul className="mt-3 space-y-1 text-sm">{st.byCategory.map((x: any) => <li key={x.category} className="flex justify-between"><span>{x.category}</span><strong>{x.count}</strong></li>)}</ul></div>
-            <div className="bg-white rounded-xl border p-5"><h3 className="font-bold">Complaints by status</h3><ul className="mt-3 space-y-1 text-sm">{st.byStatus.map((x: any) => <li key={x.status} className="flex justify-between"><span>{x.status}</span><strong>{x.count}</strong></li>)}</ul></div>
-            <div className="bg-white rounded-xl border p-5"><h3 className="font-bold">Department performance</h3><ul className="mt-3 space-y-1 text-sm">{st.byDepartment.map((x: any) => <li key={x.department} className="flex justify-between"><span>{x.department}</span><strong>{x.resolved}/{x.total} resolved</strong></li>)}</ul></div>
-            <div className="bg-white rounded-xl border p-5"><h3 className="font-bold">Recent complaints</h3><ul className="mt-3 space-y-1 text-sm">{overview.recent.map((c: any) => <li key={c.id}><Link href={`/track/${c.id}`} className="text-sky-600">{c.id}</Link> — {c.title} (<StatusBadge status={c.status} />)</li>)}</ul></div>
+            <div className="bg-civic-card rounded-xl border p-5"><h3 className="font-bold">Complaints by category</h3><ul className="mt-3 space-y-1 text-sm">{st.byCategory.map((x: any) => <li key={x.category} className="flex justify-between"><span>{x.category}</span><strong>{x.count}</strong></li>)}</ul></div>
+            <div className="bg-civic-card rounded-xl border p-5"><h3 className="font-bold">Complaints by status</h3><ul className="mt-3 space-y-1 text-sm">{st.byStatus.map((x: any) => <li key={x.status} className="flex justify-between"><span>{x.status}</span><strong>{x.count}</strong></li>)}</ul></div>
+            <div className="bg-civic-card rounded-xl border p-5"><h3 className="font-bold">Department performance</h3><ul className="mt-3 space-y-1 text-sm">{st.byDepartment.map((x: any) => <li key={x.department} className="flex justify-between"><span>{x.department}</span><strong>{x.resolved}/{x.total} resolved</strong></li>)}</ul></div>
+            <div className="bg-civic-card rounded-xl border p-5"><h3 className="font-bold">Recent complaints</h3><ul className="mt-3 space-y-1 text-sm">{overview.recent.map((c: any) => <li key={c.id}><Link href={`/track/${c.id}`} className="text-civic-blue">{c.id}</Link> — {c.title} (<StatusBadge status={c.status} />)</li>)}</ul></div>
           </div>
         </div>
       )}
 
       {tab === "users" && (
         <div className="mt-6 space-y-6">
-          <form onSubmit={createUser} className="bg-white rounded-xl border p-5 space-y-3">
+          <form onSubmit={createUser} className="bg-civic-card rounded-xl border p-5 space-y-3">
             <h3 className="font-bold">Add a user</h3>
             <div className="grid md:grid-cols-3 gap-3">
               <input required value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Full name" className="border rounded px-3 py-2" />
               <input required type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder="Email" className="border rounded px-3 py-2" />
               <input required type="password" minLength={8} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Password (min 8 chars)" className="border rounded px-3 py-2" />
-              <select value={newRole} onChange={(e) => setNewRole(e.target.value)} className="border rounded px-3 py-2 bg-white">
+              <select value={newRole} onChange={(e) => setNewRole(e.target.value)} className="border rounded px-3 py-2 bg-civic-input">
                 <option value="citizen">Citizen</option><option value="department_staff">Department Staff</option><option value="admin">Administrator</option>
                 {me?.role === "super_admin" && <option value="super_admin">Super Admin (owner email only)</option>}
               </select>
-              {newRole === "department_staff" && <select value={newDept} onChange={(e) => setNewDept(e.target.value)} className="border rounded px-3 py-2 bg-white">{DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}</select>}
+              {newRole === "department_staff" && <select value={newDept} onChange={(e) => setNewDept(e.target.value)} className="border rounded px-3 py-2 bg-civic-input">{DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}</select>}
             </div>
-            <button className="bg-navy-800 text-white px-4 py-2 rounded">Create user</button>
+            <button className="bg-civic-navy text-white px-4 py-2 rounded">Create user</button>
           </form>
-          <div className="bg-white rounded-xl border overflow-x-auto">
+          <div className="bg-civic-card rounded-xl border overflow-x-auto">
             <table className="w-full text-sm">
               <thead><tr className="text-left border-b"><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Role</th><th className="p-3">Department</th><th className="p-3">Status</th><th className="p-3">Actions</th></tr></thead>
               <tbody>
@@ -166,7 +166,7 @@ export default function AdminPage() {
                     <td className="p-3">{u.name}{u.role === "super_admin" && " ★"}</td>
                     <td className="p-3">{u.email}</td>
                     <td className="p-3">
-                      <select value={u.role} disabled={u.role === "super_admin"} onChange={(e) => updateUser(u.id, { role: e.target.value })} className="border rounded px-2 py-1 bg-white">
+                      <select value={u.role} disabled={u.role === "super_admin"} onChange={(e) => updateUser(u.id, { role: e.target.value })} className="border rounded px-2 py-1 bg-civic-input">
                         <option value="citizen">citizen</option><option value="department_staff">department_staff</option><option value="admin">admin</option><option value="super_admin">super_admin</option>
                       </select>
                     </td>
@@ -174,8 +174,8 @@ export default function AdminPage() {
                     <td className="p-3">{u.suspended ? "Suspended" : "Active"} · {sessions.filter((s: any) => s.userId === u.id).length} session(s)</td>
                     <td className="p-3 space-x-2">
                       <button disabled={u.role === "super_admin"} onClick={() => updateUser(u.id, { suspended: !u.suspended })} className="text-amber-600 underline disabled:opacity-40">{u.suspended ? "Unsuspend" : "Suspend"}</button>
-                      <button disabled={u.role === "super_admin"} onClick={() => updateUser(u.id, { revokeSessions: true })} className="text-sky-600 underline disabled:opacity-40">Revoke sessions</button>
-                      <button disabled={u.role === "super_admin"} onClick={() => deleteUser(u.id, u.email)} className="text-red-600 underline disabled:opacity-40">Delete</button>
+                      <button disabled={u.role === "super_admin"} onClick={() => updateUser(u.id, { revokeSessions: true })} className="text-civic-blue underline disabled:opacity-40">Revoke sessions</button>
+                      <button disabled={u.role === "super_admin"} onClick={() => deleteUser(u.id, u.email)} className="text-red-400 underline disabled:opacity-40">Delete</button>
                     </td>
                   </tr>
                 ))}
@@ -188,25 +188,25 @@ export default function AdminPage() {
 
       {tab === "complaints" && (
         <div className="mt-6 space-y-4">
-          <div className="bg-white rounded-xl border overflow-x-auto">
+          <div className="bg-civic-card rounded-xl border overflow-x-auto">
             <table className="w-full text-sm">
               <thead><tr className="text-left border-b"><th className="p-3">ID</th><th className="p-3">Title</th><th className="p-3">Category</th><th className="p-3">Status</th><th className="p-3">Department</th><th className="p-3">Moderate</th></tr></thead>
               <tbody>{complaints.map((c) => (
-                <tr key={c.id} className="border-b"><td className="p-3 font-mono text-xs">{c.id}</td><td className="p-3"><Link href={`/track/${c.id}`} className="text-sky-600">{c.title}</Link></td><td className="p-3">{c.category}</td><td className="p-3"><StatusBadge status={c.status} /></td><td className="p-3">{c.department || "—"}</td>
-                  <td className="p-3"><button onClick={() => { setSelComplaint(c); setModStatus(c.status); setModDept(c.department || ""); setModAssign(c.assignedTo || ""); setModRemark(""); }} className="text-sky-600 underline">Manage</button></td></tr>
+                <tr key={c.id} className="border-b"><td className="p-3 font-mono text-xs">{c.id}</td><td className="p-3"><Link href={`/track/${c.id}`} className="text-civic-blue">{c.title}</Link></td><td className="p-3">{c.category}</td><td className="p-3"><StatusBadge status={c.status} /></td><td className="p-3">{c.department || "—"}</td>
+                  <td className="p-3"><button onClick={() => { setSelComplaint(c); setModStatus(c.status); setModDept(c.department || ""); setModAssign(c.assignedTo || ""); setModRemark(""); }} className="text-civic-blue underline">Manage</button></td></tr>
               ))}</tbody>
             </table>
           </div>
           {selComplaint && (
-            <form onSubmit={moderate} className="bg-white rounded-xl border p-5 space-y-3">
+            <form onSubmit={moderate} className="bg-civic-card rounded-xl border p-5 space-y-3">
               <h3 className="font-bold">Moderate {selComplaint.id} — {selComplaint.title}</h3>
               <div className="grid md:grid-cols-3 gap-3">
-                <div><label className="text-sm">Status</label><select value={modStatus} onChange={(e) => setModStatus(e.target.value)} className="w-full border rounded px-3 py-2 bg-white">{[...STATUS_FLOW, "Rejected", "Reopened"].map((s) => <option key={s}>{s}</option>)}</select></div>
-                <div><label className="text-sm">Department</label><select value={modDept} onChange={(e) => setModDept(e.target.value)} className="w-full border rounded px-3 py-2 bg-white"><option value="">—</option>{DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}</select></div>
+                <div><label className="text-sm">Status</label><select value={modStatus} onChange={(e) => setModStatus(e.target.value)} className="w-full border rounded px-3 py-2 bg-civic-input">{[...STATUS_FLOW, "Rejected", "Reopened"].map((s) => <option key={s}>{s}</option>)}</select></div>
+                <div><label className="text-sm">Department</label><select value={modDept} onChange={(e) => setModDept(e.target.value)} className="w-full border rounded px-3 py-2 bg-civic-input"><option value="">—</option>{DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}</select></div>
                 <div><label className="text-sm">Assign to (staff name)</label><input value={modAssign} onChange={(e) => setModAssign(e.target.value)} className="w-full border rounded px-3 py-2" /></div>
               </div>
               <div><label className="text-sm">Remark to citizen</label><input value={modRemark} onChange={(e) => setModRemark(e.target.value)} className="w-full border rounded px-3 py-2" placeholder="e.g. Verified. Assigned to Roads team." /></div>
-              <div className="flex gap-2"><button className="bg-navy-800 text-white px-4 py-2 rounded">Save changes</button><button type="button" onClick={() => setSelComplaint(null)} className="bg-white border px-4 py-2 rounded">Cancel</button></div>
+              <div className="flex gap-2"><button className="bg-civic-navy text-white px-4 py-2 rounded">Save changes</button><button type="button" onClick={() => setSelComplaint(null)} className="bg-transparent border px-4 py-2 rounded">Cancel</button></div>
             </form>
           )}
         </div>
@@ -214,30 +214,30 @@ export default function AdminPage() {
 
       {tab === "media" && (
         <div className="mt-6 space-y-6">
-          <form onSubmit={addMedia} className="bg-white rounded-xl border p-5 space-y-3">
+          <form onSubmit={addMedia} className="bg-civic-card rounded-xl border p-5 space-y-3">
             <h3 className="font-bold">Add media</h3>
             <div className="grid md:grid-cols-2 gap-3">
               <input required value={mediaName} onChange={(e) => setMediaName(e.target.value)} placeholder="Name" className="border rounded px-3 py-2" />
               <input required value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="Image URL or uploaded data URL" className="border rounded px-3 py-2" />
             </div>
             <div><label className="text-sm">Or upload a small image (demo mode, max ~500 KB)</label><input type="file" accept="image/*" onChange={onMediaFile} className="w-full border rounded px-3 py-2 mt-1" /></div>
-            <button className="bg-navy-800 text-white px-4 py-2 rounded">Add to media library</button>
+            <button className="bg-civic-navy text-white px-4 py-2 rounded">Add to media library</button>
           </form>
           <div className="grid md:grid-cols-3 gap-4">
             {media.map((m) => (
-              <div key={m.id} className="bg-white rounded-xl border p-3">
+              <div key={m.id} className="bg-civic-card rounded-xl border p-3">
                 <img src={m.url} alt={m.name} className="rounded max-h-40 w-full object-cover" />
-                <p className="font-medium mt-2 text-sm">{m.name}</p><p className="text-xs text-slate-500">by {m.uploadedBy} · {formatDate(m.createdAt)}</p>
-                <button onClick={() => deleteMedia(m.id)} className="text-red-600 underline text-sm mt-1">Delete</button>
+                <p className="font-medium mt-2 text-sm">{m.name}</p><p className="text-xs text-civic-dim">by {m.uploadedBy} · {formatDate(m.createdAt)}</p>
+                <button onClick={() => deleteMedia(m.id)} className="text-red-400 underline text-sm mt-1">Delete</button>
               </div>
             ))}
-            {media.length === 0 && <p className="bg-white rounded-xl border p-6 text-sm">No media yet. Add an image above — it will appear in the public media list.</p>}
+            {media.length === 0 && <p className="bg-civic-card rounded-xl border p-6 text-sm">No media yet. Add an image above — it will appear in the public media list.</p>}
           </div>
         </div>
       )}
 
       {tab === "settings" && settings && (
-        <form onSubmit={saveSettings} className="bg-white rounded-xl border p-5 mt-6 space-y-4 max-w-2xl">
+        <form onSubmit={saveSettings} className="bg-civic-card rounded-xl border p-5 mt-6 space-y-4 max-w-2xl">
           <h3 className="font-bold">Website settings</h3>
           <div><label className="text-sm">Site name</label><input value={settings.siteName} onChange={(e) => setSettings({ ...settings, siteName: e.target.value })} className="w-full border rounded px-3 py-2 mt-1" /></div>
           <div><label className="text-sm">Tagline</label><input value={settings.tagline} onChange={(e) => setSettings({ ...settings, tagline: e.target.value })} className="w-full border rounded px-3 py-2 mt-1" /></div>
@@ -245,20 +245,20 @@ export default function AdminPage() {
           <div><label className="text-sm">Contact email</label><input value={settings.contactEmail} onChange={(e) => setSettings({ ...settings, contactEmail: e.target.value })} className="w-full border rounded px-3 py-2 mt-1" /></div>
           <div><label className="text-sm">Contact phone</label><input value={settings.contactPhone} onChange={(e) => setSettings({ ...settings, contactPhone: e.target.value })} className="w-full border rounded px-3 py-2 mt-1" /></div>
           <label className="flex gap-2 items-center text-sm"><input type="checkbox" checked={settings.maintenanceMode} onChange={(e) => setSettings({ ...settings, maintenanceMode: e.target.checked })} /> Maintenance mode</label>
-          <button className="bg-navy-800 text-white px-4 py-2 rounded">Save settings</button>
+          <button className="bg-civic-navy text-white px-4 py-2 rounded">Save settings</button>
         </form>
       )}
 
       {tab === "system" && (
         <div className="mt-6 space-y-6">
-          <div className="bg-white rounded-xl border p-5">
+          <div className="bg-civic-card rounded-xl border p-5">
             <h3 className="font-bold">System health</h3>
             {health && <ul className="mt-2 text-sm space-y-1"><li>Status: {health.status}</li><li>Mode: {health.mode}</li><li>Uptime: {health.uptimeSeconds}s</li><li>Memory: {health.memoryMB ?? "—"} MB</li><li>Active sessions: {health.sessions ?? "—"}</li><li>Complaints: {health.complaints} · Users: {health.users}</li></ul>}
           </div>
-          <div className="bg-white rounded-xl border p-5">
+          <div className="bg-civic-card rounded-xl border p-5">
             <h3 className="font-bold">Audit & error log</h3>
             <ul className="mt-3 space-y-2 text-sm max-h-96 overflow-y-auto">
-              {logs.map((l) => <li key={l.id} className="border-l-2 pl-3" style={{ borderColor: l.level === "error" ? "#dc2626" : l.level === "warn" ? "#d97706" : "#0ea5e9" }}><p><strong>{l.action}</strong> — {l.detail}</p><p className="text-xs text-slate-500">{l.actor} · {formatDate(l.at)} · {l.level}</p></li>)}
+              {logs.map((l) => <li key={l.id} className="border-l-2 pl-3" style={{ borderColor: l.level === "error" ? "#dc2626" : l.level === "warn" ? "#d97706" : "#0ea5e9" }}><p><strong>{l.action}</strong> — {l.detail}</p><p className="text-xs text-civic-dim">{l.actor} · {formatDate(l.at)} · {l.level}</p></li>)}
               {logs.length === 0 && <li>No log entries yet.</li>}
             </ul>
           </div>
@@ -267,8 +267,8 @@ export default function AdminPage() {
 
       {tab === "messages" && (
         <div className="mt-6 space-y-3">
-          {messages.map((m) => <div key={m.id} className="bg-white rounded-xl border p-4"><p className="font-semibold">{m.name} ({m.email})</p><p className="text-sm mt-1">{m.message}</p><p className="text-xs text-slate-400 mt-1">{formatDate(m.createdAt)}</p></div>)}
-          {messages.length === 0 && <div className="bg-white rounded-xl border p-6">No contact messages yet.</div>}
+          {messages.map((m) => <div key={m.id} className="bg-civic-card rounded-xl border p-4"><p className="font-semibold">{m.name} ({m.email})</p><p className="text-sm mt-1">{m.message}</p><p className="text-xs text-civic-dim mt-1">{formatDate(m.createdAt)}</p></div>)}
+          {messages.length === 0 && <div className="bg-civic-card rounded-xl border p-6">No contact messages yet.</div>}
         </div>
       )}
     </div>

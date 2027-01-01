@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AREAS, CATEGORIES, CATEGORY_META } from "@/lib/types";
+import { Camera, MapPin, Sparkles } from "lucide-react";
 const LocationPicker = dynamic(() => import("@/components/LocationPicker"), { ssr: false });
 
 const KEYWORDS: Array<[RegExp, string, string]> = [
@@ -93,15 +94,15 @@ function ReportInner() {
     </div>
   );
   const section = "card p-6";
-  const head = "flex items-center gap-3 text-lg font-extrabold text-civic-text";
+  const head = "flex items-center gap-3 text-lg font-bold text-white";
   const num = "grid h-8 w-8 shrink-0 place-items-center rounded-full bg-civic-navy text-sm font-bold text-civic-yellow";
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold tracking-tight text-civic-text">Report an Issue</h1>
+      <h1 className="text-2xl font-extrabold tracking-tight text-civic-text">Report an Issue</h1>
       <p className="mt-1 text-civic-dim">Describe the problem, add photographs and the location. You will get a unique complaint ID to track it.</p>
       <form onSubmit={submit} className="mt-6 space-y-5">
-        {error && <p role="alert" className="rounded-[14px] border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-800">{error}</p>}
-        {warning && <p className="rounded-[14px] border border-amber-300 bg-amber-50 p-4 text-sm font-semibold text-amber-900">{warning}</p>}
+        {error && <p role="alert" className="rounded-[14px] border border-red-500/40 bg-red-500/10 p-4 text-sm font-semibold text-red-300">{error}</p>}
+        {warning && <p className="rounded-[14px] border border-amber-500/40 bg-amber-500/10 p-4 text-sm font-semibold text-amber-200">{warning}</p>}
 
         <section className={section}>
           <h2 className={head}><span className={num}>1</span>What is the problem?</h2>
@@ -112,8 +113,8 @@ function ReportInner() {
               <textarea id="desc" required rows={4} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} className="field" placeholder="What is wrong, since when, and who is affected?" />
               <p className="mt-1 text-right text-xs text-civic-dim">{description.length} / 2000</p></div>
             <div>
-              <button type="button" onClick={suggest} className="btn-ghost !py-2 text-sm">✨ AI suggest category</button>
-              {suggestion && <p className="mt-2 rounded-[10px] bg-civic-alt p-3 text-sm font-medium text-civic-navy">{suggestion}</p>}
+              <button type="button" onClick={suggest} className="btn-ghost !py-2 text-sm"><Sparkles size={15} aria-hidden /> AI suggest category</button>
+              {suggestion && <p className="mt-2 rounded-[10px] bg-civic-navy p-3 text-sm font-medium text-[#c3d4e6]">{suggestion}</p>}
             </div>
             <div className="grid gap-4 md:grid-cols-2">
               <div><label className="label" htmlFor="cat">Category *</label>
@@ -128,7 +129,7 @@ function ReportInner() {
               <div className="grid grid-cols-4 gap-2">
                 {["Low", "Medium", "High", "Urgent"].map((p) => (
                   <button key={p} type="button" onClick={() => setPriority(p)} aria-pressed={priority === p}
-                    className={`rounded-[10px] border px-3 py-2.5 text-sm font-bold ${priority === p ? "border-civic-navy bg-civic-navy text-white" : "border-civic-border bg-white text-civic-dim hover:border-civic-blue"}`}>{p}</button>
+                    className={`rounded-[10px] border px-3 py-2.5 text-sm font-bold ${priority === p ? "border-civic-navy bg-civic-navy text-white" : "border-civic-border bg-civic-card text-civic-dim hover:border-civic-blue"}`}>{p}</button>
                 ))}
               </div>
             </div>
@@ -138,8 +139,8 @@ function ReportInner() {
         <section className={section}>
           <h2 className={head}><span className={num}>2</span>Photographic evidence</h2>
           <label className="mt-5 block cursor-pointer rounded-[14px] border-2 border-dashed border-civic-border bg-civic-alt/50 p-6 text-center hover:border-civic-blue">
-            <span className="block text-3xl" aria-hidden>📷</span>
-            <span className="mt-2 block font-bold text-civic-navy">Add photographs</span>
+            <Camera size={30} className="mx-auto text-civic-dim" aria-hidden />
+            <span className="mt-2 block font-bold text-white">Add photographs</span>
             <span className="mt-1 block text-sm text-civic-dim">JPEG / PNG / WebP · max ~500 KB in demo mode</span>
             <input type="file" accept="image/*" onChange={onImage} className="sr-only" />
           </label>
@@ -158,7 +159,7 @@ function ReportInner() {
             <div className="grid gap-4 md:grid-cols-2">
               <div><label className="label" htmlFor="area">Area</label>
                 <select id="area" value={area} onChange={(e) => setArea(e.target.value)} className="field">{AREAS.map((a) => <option key={a}>{a}</option>)}</select></div>
-              <div className="flex items-end"><button type="button" onClick={useGPS} className="btn-ghost w-full">📍 Use my device GPS</button></div>
+              <div className="flex items-end"><button type="button" onClick={useGPS} className="btn-ghost w-full"><MapPin size={15} aria-hidden /> Use my device GPS</button></div>
             </div>
             <div><label className="label" htmlFor="address">Address *</label>
               <input id="address" required value={address} onChange={(e) => setAddress(e.target.value)} className="field" placeholder="e.g. 80 Feet Road near Sony World" /></div>
@@ -185,7 +186,7 @@ function ReportInner() {
           <p className="mt-3 text-xs text-civic-dim">Your contact details stay private — they are never shown on the public complaint.</p>
         </section>
 
-        <button disabled={loading} className="btn-accent w-full !py-3.5 text-base">{loading ? "Submitting…" : "Submit complaint"}</button>
+        <button disabled={loading} className="btn-accent w-full">{loading ? "Submitting…" : "Submit complaint"}</button>
       </form>
     </div>
   );

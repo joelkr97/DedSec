@@ -2,19 +2,22 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply bg-paper text-civic-text antialiased; font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+/* Original CivicTrack dark theme (Joel's PPT/report screenshots). */
+body { @apply bg-paper antialiased; color:#e8f0f8; font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
 .leaflet-container { z-index: 0; }
 ::selection { background:#ffd166; color:#0b2c4a; }
-:focus-visible { outline:3px solid #1d6fe0; outline-offset:2px; }
+:focus-visible { outline:3px solid #5ea9f5; outline-offset:2px; }
+input, select, textarea { color-scheme: dark; }
 @layer components {
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-civic-blue px-5 py-2.5 font-semibold text-white transition hover:bg-navy-700 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-navy { @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-civic-navy px-5 py-2.5 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-civic-yellow px-5 py-2.5 font-semibold text-civic-navy transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-[10px] border border-civic-border bg-white px-5 py-2.5 font-semibold text-civic-navy transition hover:border-civic-blue hover:text-civic-blue; }
-  .field { @apply w-full rounded-[10px] border border-civic-border bg-white px-3.5 py-2.5 text-base shadow-sm transition placeholder:text-slate-400 focus:border-civic-blue focus:outline-none focus:ring-2 focus:ring-civic-blue/25; }
-  .label { @apply mb-1.5 block text-[0.82rem] font-semibold text-civic-text; }
-  .card { @apply rounded-[14px] border border-civic-border bg-white shadow-card; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#5ea9f5] px-[1.1rem] py-[0.6rem] text-[0.92rem] font-semibold text-white transition hover:bg-[#4a9bf0] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-navy { @apply inline-flex items-center justify-center gap-2 rounded-[10px] border border-civic-border bg-[#071c2f] px-[1.1rem] py-[0.6rem] text-[0.92rem] font-semibold text-white transition hover:bg-civic-navy disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-civic-yellow px-[1.1rem] py-[0.6rem] text-[0.92rem] font-semibold text-[#0b2c4a] transition hover:brightness-95 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-[10px] border border-civic-border bg-transparent px-[1.1rem] py-[0.6rem] text-[0.92rem] font-semibold text-white transition hover:border-civic-blue hover:text-civic-blue; }
+  .field { @apply w-full rounded-[10px] border border-civic-border bg-civic-input px-[0.8rem] py-[0.6rem] text-[0.95rem] text-white transition placeholder:text-civic-dim focus:border-civic-blue focus:outline-none focus:ring-[3px] focus:ring-civic-blue/25; }
+  .label { @apply mb-1.5 block text-[0.82rem] font-semibold text-white; }
+  .card { @apply rounded-[14px] border border-civic-border bg-civic-card shadow-card; }
   .eyebrow { @apply text-xs font-bold uppercase tracking-[0.18em] text-civic-blue; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.72rem] font-bold; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+@layer base { *, ::before, ::after { border-color: #1e3a52; } }

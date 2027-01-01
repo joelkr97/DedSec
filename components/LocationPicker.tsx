@@ -15,7 +15,7 @@ export default function LocationPicker({ lat, lng, onPick }: { lat?: number; lng
         <ClickHandler onPick={onPick} />
         {typeof lat === "number" && typeof lng === "number" && <CircleMarker center={[lat, lng]} radius={9} pathOptions={{ color: "#1d4ed8", fillOpacity: 0.8 }} />}
       </MapContainer>
-      <p className="text-xs text-slate-500 mt-1">Click the map to set the location, or use GPS below. {typeof lat === "number" ? `Selected: ${lat.toFixed(4)}, ${lng!.toFixed(4)}` : "No location selected yet."}</p>
+      <p className="text-xs text-civic-dim mt-1">Click the map to set the location, or use GPS below. {typeof lat === "number" ? `Selected: ${lat.toFixed(4)}, ${lng!.toFixed(4)}` : "No location selected yet."}</p>
     </div>
   );
 }

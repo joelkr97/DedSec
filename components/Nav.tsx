@@ -2,7 +2,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { Bell, ClipboardList, Home, LogOut, Menu, PlusCircle, Search, User, X } from "lucide-react";
+import { LogoTile } from "./Icons";
+
 type Me = { id: string; name: string; email: string; role: string; department?: string } | null;
+
+// Sticky navy header matched to the original: yellow logo tile, centre nav,
+// Track outline -> yellow Report -> plain Login -> blue Register.
 export default function Nav() {
   const [me, setMe] = useState<Me>(null);
   const [unread, setUnread] = useState(0);
@@ -22,15 +28,22 @@ export default function Nav() {
   }
   const dashHref = me && (me.role === "admin" || me.role === "super_admin") ? "/admin" : me && me.role === "department_staff" ? "/department" : "/dashboard";
   const dashLabel = me?.role === "super_admin" ? "Super Admin" : me?.role === "admin" ? "Admin" : me?.role === "department_staff" ? "Department" : "Dashboard";
-  const linkCls = (href: string) => `rounded-[10px] px-3 py-2 text-sm font-medium transition hover:bg-white/10 ${pathname === href ? "bg-white/15 text-white" : "text-[#b9cadd]"}`;
+  const linkCls = (href: string) => `rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-white/10 ${pathname === href ? "bg-white/15 text-white" : "text-[#d7e3f0]"}`;
+  const bottom = [
+    { href: "/", icon: Home, label: "Home" },
+    { href: "/issues", icon: ClipboardList, label: "Issues" },
+    { href: "/report", icon: PlusCircle, label: "Report" },
+    { href: "/track", icon: Search, label: "Track" },
+    me ? { href: dashHref, icon: User, label: "Dashboard" } : { href: "/auth/login", icon: User, label: "Sign in" },
+  ];
   return (
     <>
-      <header className="sticky top-0 z-50 bg-civic-navy text-white shadow">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2.5">
+      <header className="sticky top-0 z-50 bg-civic-header text-white">
+        <div className="mx-auto flex max-w-[1376px] items-center gap-3 px-4 py-3">
           <Link href="/" className="flex items-center gap-2.5" aria-label="CivicTrack home">
-            <span className="grid h-[38px] w-[38px] place-items-center rounded-[10px] bg-civic-yellow text-lg text-civic-navy" aria-hidden>🏛️</span>
+            <LogoTile size={38} />
             <span className="leading-none">
-              <span className="block text-xl font-extrabold tracking-tight">Civic<span className="text-civic-yellow">Track</span></span>
+              <span className="block text-lg font-extrabold tracking-tight">Civic<span className="text-civic-yellow">Track</span></span>
               <span className="mt-0.5 block text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#b9cadd]">Public Grievance System</span>
             </span>
           </Link>
@@ -41,25 +54,35 @@ export default function Nav() {
             <Link href="/about" className={linkCls("/about")}>About</Link>
             <Link href="/contact" className={linkCls("/contact")}>Contact</Link>
           </nav>
-          <div className="ml-auto hidden items-center gap-2 md:flex">
-            <Link href="/track" className="rounded-[10px] border border-white/30 px-4 py-2 text-sm font-semibold hover:bg-white/10">🔍 Track</Link>
+          <div className="ml-auto hidden items-center gap-2 lg:flex">
+            <Link href="/track" className="inline-flex items-center gap-1.5 rounded-[10px] border border-white/33 px-4 py-2 text-sm font-semibold hover:bg-white/10">
+              <Search size={16} aria-hidden /> Track
+            </Link>
             <Link href="/report" className="rounded-[10px] bg-civic-yellow px-4 py-2 text-sm font-bold text-civic-navy hover:brightness-95">+ Report an Issue</Link>
             {me ? (
               <>
                 <Link href="/notifications" className="relative rounded-[10px] px-2.5 py-2 hover:bg-white/10" aria-label="Notifications">
-                  🔔{unread > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-civic-red px-1 text-[10px] font-bold">{unread}</span>}
+                  <Bell size={18} aria-hidden />
+                  {unread > 0 && <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-civic-red px-1 text-[10px] font-bold">{unread}</span>}
                 </Link>
-                <Link href={dashHref} className="rounded-[10px] bg-civic-blue px-4 py-2 text-sm font-bold hover:bg-navy-700">{dashLabel}</Link>
-                <button onClick={logout} className="rounded-[10px] px-2.5 py-2 hover:bg-white/10" aria-label="Sign out" title={`Sign out (${me.name})`}>⏻</button>
+                <Link href={dashHref} className="rounded-[10px] bg-[#1e6edf] px-4 py-2 text-sm font-bold hover:bg-[#1a5fc4]">{dashLabel}</Link>
+                <button onClick={logout} className="rounded-[10px] px-2.5 py-2 hover:bg-white/10" aria-label="Sign out" title={`Sign out (${me.name})`}>
+                  <LogOut size={18} aria-hidden />
+                </button>
               </>
             ) : (
               <>
-                <Link href="/auth/login" className="rounded-[10px] px-4 py-2 text-sm font-semibold hover:bg-white/10">Login</Link>
-                <Link href="/auth/register" className="rounded-[10px] bg-civic-blue px-4 py-2 text-sm font-bold hover:bg-navy-700">Register</Link>
+                <Link href="/auth/login" className="rounded-[10px] px-3 py-2 text-sm font-semibold text-white hover:bg-white/10">Login</Link>
+                <Link href="/auth/register" className="rounded-[10px] bg-[#1e6edf] px-4 py-2 text-sm font-bold hover:bg-[#1a5fc4]">Register</Link>
               </>
             )}
           </div>
-          <button className="ml-auto rounded-[10px] border border-white/25 px-3 py-2 text-sm font-bold lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">{open ? "Close ✕" : "Menu ☰"}</button>
+          <div className="ml-auto flex items-center gap-2 lg:hidden">
+            {!me && <Link href="/auth/register" className="rounded-[10px] bg-[#1e6edf] px-4 py-2 text-sm font-bold">Register</Link>}
+            <button className="grid h-10 w-10 place-items-center rounded-[10px] bg-white/10" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
+              {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+            </button>
+          </div>
         </div>
         {open && (
           <nav className="border-t border-white/10 px-4 pb-5 pt-3 lg:hidden" aria-label="Mobile menu">
@@ -80,7 +103,7 @@ export default function Nav() {
               ) : (
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   <Link href="/auth/login" className="rounded-[10px] border border-white/30 px-4 py-2.5 text-center font-bold">Login</Link>
-                  <Link href="/auth/register" className="rounded-[10px] bg-civic-blue px-4 py-2.5 text-center font-bold">Register</Link>
+                  <Link href="/auth/register" className="rounded-[10px] bg-[#1e6edf] px-4 py-2.5 text-center font-bold">Register</Link>
                 </div>
               )}
             </div>
@@ -88,13 +111,10 @@ export default function Nav() {
         )}
       </header>
       {/* Mobile bottom bar, as in the original */}
-      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 bg-civic-navy text-center text-[11px] font-semibold text-[#b9cadd] md:hidden" aria-label="Mobile">
-        {[
-          ["/", "🏠", "Home"], ["/issues", "📋", "Issues"], ["/report", "➕", "Report"], ["/track", "🔍", "Track"],
-          me ? [dashHref, "👤", "Dashboard"] : ["/auth/login", "👤", "Sign in"],
-        ].map(([href, icon, label]) => (
-          <Link key={label} href={href} className={`py-2.5 ${pathname === href ? "text-civic-yellow" : ""}`}>
-            <span className="block text-base leading-none" aria-hidden>{icon}</span>{label}
+      <nav className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 bg-civic-header text-center text-[11px] font-semibold text-[#b9cadd] md:hidden" aria-label="Mobile">
+        {bottom.map(({ href, icon: Icon, label }) => (
+          <Link key={label} href={href} className={`flex flex-col items-center gap-0.5 py-2.5 ${pathname === href ? "text-civic-yellow" : ""}`}>
+            <Icon size={18} aria-hidden />{label}
           </Link>
         ))}
       </nav>

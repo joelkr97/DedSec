@@ -15,11 +15,11 @@ export default function NotificationsPage() {
   if (loading) return <p className="max-w-3xl mx-auto px-4 py-12">Loading notifications…</p>;
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <div className="flex justify-between items-center"><h1 className="text-2xl font-extrabold tracking-tight text-civic-text">Notifications</h1><button onClick={markAll} className="bg-white border px-3 py-1.5 rounded text-sm">Mark all as read</button></div>
+      <div className="flex justify-between items-center"><h1 className="text-2xl font-extrabold tracking-tight text-civic-text">Notifications</h1><button onClick={markAll} className="bg-transparent border px-3 py-1.5 rounded text-sm">Mark all as read</button></div>
       {list.length === 0 ? <div className="card p-6 mt-4">No notifications yet. You will be notified when a complaint you reported changes status.</div> : (
         <ul className="space-y-3 mt-4">{list.map((n) => (
           <li key={n.id} className={`card p-4 ${n.read ? "opacity-70" : "border-sky-400"}`}>
-            <p className="font-semibold">{n.title}</p><p className="text-sm text-slate-600">{n.body}</p><p className="text-xs text-slate-400 mt-1">{formatDate(n.createdAt)}</p>
+            <p className="font-semibold">{n.title}</p><p className="text-sm text-civic-dim">{n.body}</p><p className="text-xs text-civic-dim mt-1">{formatDate(n.createdAt)}</p>
           </li>
         ))}</ul>
       )}

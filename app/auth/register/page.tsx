@@ -32,10 +32,9 @@ export default function RegisterPage() {
     finally { setLoading(false); }
   }
   return (
-    <AuthShell tab="register" title="Create a Citizen Account">
-      <SuperAdminSetupCard />
+    <AuthShell tab="register" title="Create a Citizen Account" after={<><SuperAdminSetupCard /><DemoCitizenCard /></>}>
       {status && status.adminClaimed && (
-        <div className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-relaxed text-emerald-900">
+        <div className="mb-5 rounded-[14px] border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm leading-relaxed text-emerald-200">
           <p className="font-bold">Admin account already exists.</p>
           <p className="mt-1">Registering here creates a <strong>citizen</strong> account. The admin signs in on the <Link href="/auth/login" className="font-bold underline">Login</Link> tab.</p>
         </div>
@@ -43,29 +42,28 @@ export default function RegisterPage() {
       <form onSubmit={submit} className="space-y-4">
         <ErrorBox error={error} code={code} />
         <div>
-          <label className="label" htmlFor="name">Full name</label>
-          <input id="name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full name" className="field" />
+          <label className="label" htmlFor="name">Full name *</label>
+          <input id="name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="field" />
         </div>
         <div>
           <label className="label" htmlFor="phone">Phone</label>
-          <input id="phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91…" className="field" />
+          <input id="phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 …" className="field" />
         </div>
         <div>
-          <label className="label" htmlFor="email">Email</label>
-          <input id="email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="field" />
-          {isOwnerEmail && status && !status.adminClaimed && <p className="mt-1.5 text-sm font-semibold text-amber-700">✓ Owner email recognised — this will create the Super Admin account.</p>}
-          {isOwnerEmail && status && status.adminClaimed && <p className="mt-1.5 text-sm font-semibold text-red-700">This admin email is already registered. Use Login instead.</p>}
+          <label className="label" htmlFor="email">Email *</label>
+          <input id="email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field" />
+          {isOwnerEmail && status && !status.adminClaimed && <p className="mt-1.5 text-sm font-semibold text-amber-400">✓ Owner email recognised — this will create the Super Admin account.</p>}
+          {isOwnerEmail && status && status.adminClaimed && <p className="mt-1.5 text-sm font-semibold text-red-400">This admin email is already registered. Use Login instead.</p>}
         </div>
         <div>
-          <PasswordField label={isOwnerEmail ? "Create Super Admin password (at least 10 characters)" : "Password (at least 8 characters)"} value={password} onChange={setPassword} autoComplete="new-password" minLength={isOwnerEmail ? 10 : 8} />
-          {strength && <p className={`mt-1.5 text-sm font-semibold ${password.length >= 8 ? "text-emerald-700" : "text-red-600"}`}>{strength}</p>}
+          <PasswordField label={isOwnerEmail ? "Create Super Admin password *" : "Password *"} hint={isOwnerEmail ? "At least 10 characters." : "At least 8 characters."} value={password} onChange={setPassword} autoComplete="new-password" minLength={isOwnerEmail ? 10 : 8} />
+          {strength && <p className={`mt-1.5 text-sm font-semibold ${password.length >= 8 ? "text-emerald-400" : "text-red-400"}`}>{strength}</p>}
         </div>
-        <PasswordField label="Confirm password" value={confirm} onChange={setConfirm} autoComplete="new-password" minLength={8} />
-        <button disabled={loading} className={isOwnerEmail && status && !status.adminClaimed ? "btn-navy w-full !py-3 text-base" : "btn-primary w-full !py-3 text-base"}>
+        <PasswordField label="Confirm password *" value={confirm} onChange={setConfirm} autoComplete="new-password" minLength={8} />
+        <button disabled={loading} className={isOwnerEmail && status && !status.adminClaimed ? "btn-navy w-full" : "btn-primary w-full"}>
           {loading ? "Creating account…" : isOwnerEmail && status && !status.adminClaimed ? "Activate Super Admin account" : "Register as citizen"}
         </button>
       </form>
-      <DemoCitizenCard />
     </AuthShell>
   );
 }

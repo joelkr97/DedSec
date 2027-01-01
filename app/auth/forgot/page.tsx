@@ -40,38 +40,31 @@ export default function ForgotPage() {
   }
   return (
     <AuthShell tab="forgot" title="Reset Password">
-      <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-        <span className={`rounded-full px-3 py-1.5 ${step >= 1 ? "bg-ink-800 text-white" : "bg-slate-100"}`}>1 · Email</span>
-        <span aria-hidden>→</span>
-        <span className={`rounded-full px-3 py-1.5 ${step >= 2 ? "bg-ink-800 text-white" : "bg-slate-100"}`}>2 · Code + new password</span>
-        <span aria-hidden>→</span>
-        <span className={`rounded-full px-3 py-1.5 ${step >= 3 ? "bg-emerald-600 text-white" : "bg-slate-100"}`}>3 · Login</span>
-      </div>
-      {msg && <p role="status" className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold leading-relaxed text-emerald-900">{msg}</p>}
+      {msg && <p role="status" className="mb-4 rounded-[14px] border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm font-semibold leading-relaxed text-emerald-200">{msg}</p>}
       <ErrorBox error={error} code={errCode} />
       {step === 1 && (
         <form onSubmit={requestCode} className="mt-4 space-y-4">
           <div>
-            <label className="label" htmlFor="email">Account email</label>
-            <input id="email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="field" />
+            <label className="label" htmlFor="email">Email *</label>
+            <input id="email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field" />
           </div>
-          <button disabled={loading} className="btn-primary w-full !py-3.5">{loading ? "Sending…" : "Get recovery code →"}</button>
+          <button disabled={loading} className="btn-primary w-full">{loading ? "Sending…" : "Get recovery code →"}</button>
         </form>
       )}
       {step === 2 && (
         <form onSubmit={reset} className="mt-4 space-y-4">
           <div>
-            <label className="label" htmlFor="code">Recovery code</label>
+            <label className="label" htmlFor="code">Recovery code *</label>
             <input id="code" required inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} placeholder="XXXX-XXXX-XXXX" className="field font-mono tracking-widest" />
           </div>
-          <PasswordField label="New password (at least 8 characters)" value={password} onChange={setPassword} autoComplete="new-password" minLength={8} />
-          <PasswordField label="Confirm new password" value={confirm} onChange={setConfirm} autoComplete="new-password" minLength={8} />
-          <button disabled={loading} className="btn-primary w-full !py-3.5">{loading ? "Resetting…" : "Reset password"}</button>
-          <button type="button" onClick={() => { setStep(1); setMsg(""); }} className="w-full text-sm font-bold text-navy-700 hover:underline">← Use a different email / get a new code</button>
+          <PasswordField label="New password *" hint="At least 8 characters." value={password} onChange={setPassword} autoComplete="new-password" minLength={8} />
+          <PasswordField label="Confirm new password *" value={confirm} onChange={setConfirm} autoComplete="new-password" minLength={8} />
+          <button disabled={loading} className="btn-primary w-full">{loading ? "Resetting…" : "Reset password"}</button>
+          <button type="button" onClick={() => { setStep(1); setMsg(""); }} className="w-full text-sm font-bold text-civic-blue hover:underline">← Use a different email / get a new code</button>
         </form>
       )}
-      {step === 3 && <Link href="/auth/login" className="btn-accent mt-4 w-full !py-3.5">Go to Login →</Link>}
-      <p className="mt-5 text-center text-sm text-slate-600">Remembered it? <Link href="/auth/login" className="font-bold text-navy-700 hover:underline">Back to Login</Link></p>
+      {step === 3 && <Link href="/auth/login" className="btn-accent mt-4 w-full">Go to Login →</Link>}
+      <p className="mt-5 text-sm text-civic-dim">Remembered it? <Link href="/auth/login" className="font-bold text-civic-blue hover:underline">Back to Login</Link></p>
     </AuthShell>
   );
 }

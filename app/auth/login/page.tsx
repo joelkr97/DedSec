@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AuthShell, DemoCitizenCard, ErrorBox, PasswordField, SuperAdminSetupCard } from "@/components/AuthShell";
 
@@ -26,22 +25,16 @@ export default function LoginPage() {
     finally { setLoading(false); }
   }
   return (
-    <AuthShell tab="login" title="Welcome Back">
-      <SuperAdminSetupCard />
+    <AuthShell tab="login" title="Welcome Back" after={<><SuperAdminSetupCard /><DemoCitizenCard /></>}>
       <form onSubmit={submit} className="space-y-4">
         <ErrorBox error={error} code={code} />
         <div>
-          <label className="label" htmlFor="email">Email</label>
-          <input id="email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="field" />
+          <label className="label" htmlFor="email">Email *</label>
+          <input id="email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="field" />
         </div>
-        <PasswordField label="Password" value={password} onChange={setPassword} autoComplete="current-password" />
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-slate-500">Stay signed in for 7 days</span>
-          <Link href="/auth/forgot" className="font-bold text-navy-700 hover:underline">Forgot password?</Link>
-        </div>
-        <button disabled={loading} className="btn-primary w-full !py-3 text-base">{loading ? "Signing in…" : "Login"}</button>
+        <PasswordField label="Password *" value={password} onChange={setPassword} autoComplete="current-password" />
+        <button disabled={loading} className="btn-primary w-full">{loading ? "Signing in…" : "Login"}</button>
       </form>
-      <DemoCitizenCard />
     </AuthShell>
   );
 }
