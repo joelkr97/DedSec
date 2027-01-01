@@ -67,35 +67,28 @@ const DEMO_REPORTERS = [
 ];
 
 const DEMO_COMPLAINTS: Array<{
-  title: string;
-  description: string;
-  category: string;
-  priority: Complaint["priority"];
-  status: ComplaintStatus;
-  address: string;
-  lat: number;
-  lng: number;
-  daysAgo: number;
-  department?: string;
+  title: string; description: string; category: string; priority: Complaint["priority"];
+  status: ComplaintStatus; address: string; area: string; subcategory: string;
+  lat: number; lng: number; daysAgo: number; department?: string; resolvedDays?: number; idNum: number;
 }> = [
-  { title: "Large pothole near MG Road junction", description: "A deep pothole, almost 2 feet wide, has formed at the MG Road junction. Two-wheelers are swerving dangerously to avoid it, especially after rain.", category: "Roads and Potholes", priority: "High", status: "In Progress", address: "MG Road, Kochi", lat: 9.967, lng: 76.284, daysAgo: 6, department: "Roads and Infrastructure" },
-  { title: "Streetlight not working for a week", description: "The streetlight outside the community hall has not worked for a week. The lane is completely dark at night and residents feel unsafe.", category: "Streetlight Problems", priority: "Medium", status: "Assigned", address: "Panampilly Nagar, Kochi", lat: 9.962, lng: 76.296, daysAgo: 5, department: "Electrical and Streetlights" },
-  { title: "Garbage pile not collected for 4 days", description: "Household waste has piled up near the market entrance and is attracting stray animals. Collection has not happened for four days.", category: "Garbage and Sanitation", priority: "High", status: "Under Review", address: "Broadway Market, Kochi", lat: 9.975, lng: 76.281, daysAgo: 4 },
-  { title: "Blocked drain overflowing on main road", description: "The drain near the bus stop is blocked with silt and plastic. Rainwater is overflowing onto the road and into nearby shops.", category: "Drainage and Sewage", priority: "Urgent", status: "Verified", address: "Kaloor, Kochi", lat: 9.994, lng: 76.29, daysAgo: 3, department: "Drainage" },
-  { title: "No water supply in our street since yesterday", description: "Tap water supply has stopped completely since yesterday morning. Around 40 families are affected and have to buy water.", category: "Water Supply", priority: "Urgent", status: "Submitted", address: "Fort Kochi", lat: 9.965, lng: 76.242, daysAgo: 1, department: "Water Supply" },
-  { title: "Broken park bench and damaged fence", description: "Two benches in the children's park are broken and a section of the fence is missing, letting stray dogs enter the play area.", category: "Public Property Damage", priority: "Low", status: "Resolved", address: "Subhash Park, Kochi", lat: 9.972, lng: 76.276, daysAgo: 12, department: "Public Works" },
-  { title: "Traffic signal timing too short for pedestrians", description: "The green signal for pedestrians at this crossing lasts only a few seconds. Elderly people cannot cross in time.", category: "Traffic and Road Safety", priority: "Medium", status: "Resolved", address: "Vyttila Junction, Kochi", lat: 9.968, lng: 76.322, daysAgo: 10, department: "Traffic Management" },
-  { title: "Potholes across the entire lane", description: "The whole lane is full of potholes after the last rain. Cars bottom out and auto-rickshaws refuse to enter.", category: "Roads and Potholes", priority: "High", status: "Resolved", address: "Edappally, Kochi", lat: 10.025, lng: 76.308, daysAgo: 14, department: "Roads and Infrastructure" },
-  { title: "Streetlight flickering all night", description: "The streetlight flickers continuously and makes a buzzing sound. It is disturbing residents and may be a fire risk.", category: "Streetlight Problems", priority: "Medium", status: "In Progress", address: "Kadavanthra, Kochi", lat: 9.966, lng: 76.301, daysAgo: 7, department: "Electrical and Streetlights" },
-  { title: "Overflowing community waste bin", description: "The community bin is overflowing and waste is spilling onto the footpath. It needs emptying and a larger bin.", category: "Garbage and Sanitation", priority: "Medium", status: "Assigned", address: "Mattancherry, Kochi", lat: 9.957, lng: 76.259, daysAgo: 2, department: "Sanitation and Waste" },
-  { title: "Sewage water leaking onto the road", description: "Sewage is leaking from a manhole cover and flowing onto the road. The smell is unbearable and it is a health hazard.", category: "Drainage and Sewage", priority: "Urgent", status: "Submitted", address: "Palarivattom, Kochi", lat: 9.997, lng: 76.308, daysAgo: 1, department: "Drainage" },
-  { title: "Low water pressure for two weeks", description: "Water pressure has been very low for two weeks. Water reaches only the ground floor and upper floors get nothing.", category: "Water Supply", priority: "Medium", status: "Under Review", address: "Thrikkakara, Kochi", lat: 10.025, lng: 76.325, daysAgo: 9, department: "Water Supply" },
-  { title: "Damaged bus shelter roof", description: "The roof of the bus shelter is damaged and leaks in the rain. Commuters waiting for buses get drenched.", category: "Public Property Damage", priority: "Low", status: "Verified", address: "Aluva, Kochi", lat: 10.107, lng: 76.351, daysAgo: 8, department: "Public Works" },
-  { title: "No zebra crossing near school", description: "There is no zebra crossing or speed breaker near the school gate. Children cross a busy road every morning.", category: "Traffic and Road Safety", priority: "High", status: "Submitted", address: "Kakkanad, Kochi", lat: 10.006, lng: 76.345, daysAgo: 3, department: "Traffic Management" },
-  { title: "Road dug up and left unfinished", description: "A section of road was dug up for cable work a month ago and never restored. The loose gravel is dangerous for two-wheelers.", category: "Roads and Potholes", priority: "High", status: "Reopened", address: "Tripunithura, Kochi", lat: 9.945, lng: 76.331, daysAgo: 11, department: "Roads and Infrastructure" },
-  { title: "Garbage dumped in empty plot", description: "People are dumping construction waste and garbage in the empty plot next to our homes. It has become a mosquito breeding site.", category: "Garbage and Sanitation", priority: "Medium", status: "Resolved", address: "Cheranalloor, Kochi", lat: 10.035, lng: 76.29, daysAgo: 15 },
-  { title: "Streetlight pole leaning dangerously", description: "A streetlight pole is leaning at an angle after the storm and looks like it could fall onto the road.", category: "Streetlight Problems", priority: "Urgent", status: "In Progress", address: "Willingdon Island, Kochi", lat: 9.956, lng: 76.267, daysAgo: 2, department: "Electrical and Streetlights" },
-  { title: "Waterlogging after every rain", description: "Our street floods after even light rain because the drains are silted. Water enters ground-floor homes.", category: "Drainage and Sewage", priority: "High", status: "Resolved", address: "Elamkulam, Kochi", lat: 9.971, lng: 76.305, daysAgo: 18, department: "Drainage" },
+  { idNum: 10, title: "Entire residential stretch without lights", description: "Six consecutive streetlights on our street are off. The road is used by many residents returning late and feels unsafe.", category: "Streetlight Problems", subcategory: "Entire stretch dark", priority: "Medium", status: "Submitted", address: "4th Phase main road, Yelahanka", area: "Yelahanka", lat: 13.1007, lng: 77.5963, daysAgo: 1 },
+  { idNum: 3, title: "Garbage pile growing for five days near the market", description: "Waste has not been collected for five days and the pile now blocks half the service road. Stray dogs scatter it every night.", category: "Garbage and Sanitation", subcategory: "Garbage pile", priority: "High", status: "Submitted", address: "Main Road, near Hope Farm signal, Whitefield", area: "Whitefield", lat: 12.9698, lng: 77.75, daysAgo: 2 },
+  { idNum: 4, title: "Drain choked with silt, sewage on the lane", description: "The roadside drain is fully choked with silt and plastic. Sewage water is flowing across the lane and entering ground-floor shops.", category: "Drainage and Sewage", subcategory: "Blocked drain", priority: "Medium", status: "Under Review", address: "9th Main, 4th Block, Jayanagar", area: "Jayanagar", lat: 12.9308, lng: 77.5838, daysAgo: 3, department: "Drainage & Sewerage" },
+  { idNum: 5, title: "Water main burst flooding the service road", description: "A main pipeline has burst and water is gushing several feet into the air. The service road is flooded and traffic is diverted.", category: "Water Supply", subcategory: "Burst main", priority: "Urgent", status: "In Progress", address: "Outer Ring Road service lane, Hebbal", area: "Hebbal", lat: 13.0451, lng: 77.5921, daysAgo: 4, department: "Water Supply" },
+  { idNum: 12, title: "Very low water pressure for two weeks", description: "Water pressure has dropped so much that first-floor homes get almost no supply during morning hours.", category: "Water Supply", subcategory: "Low pressure", priority: "Medium", status: "Under Review", address: "Varthur Kodi residential layout, Whitefield", area: "Whitefield", lat: 12.956, lng: 77.737, daysAgo: 5, department: "Water Supply" },
+  { idNum: 2, title: "Streetlight pole damaged, stretch is pitch dark", description: "The streetlight fixture is hanging loose with exposed wires and has not worked for a week. The footpath is completely dark after 7 pm.", category: "Streetlight Problems", subcategory: "Damaged pole", priority: "High", status: "Assigned", address: "100 Feet Road, near the metro pillar, Indiranagar", area: "Indiranagar", lat: 12.9784, lng: 77.6408, daysAgo: 6, department: "Electrical & Streetlighting" },
+  { idNum: 1, title: "Multiple deep potholes near the junction", description: "Multiple deep potholes have opened up across both lanes after the rain. Two-wheelers are skidding and water hides the depth.", category: "Roads and Potholes", subcategory: "Pothole", priority: "Urgent", status: "In Progress", address: "80 Feet Road, near Sony World junction, Koramangala", area: "Koramangala", lat: 12.9352, lng: 77.6245, daysAgo: 7, department: "Roads & Infrastructure" },
+  { idNum: 6, title: "Overflowing community waste bin", description: "The community bin is overflowing and waste is spilling onto the footpath. It needs emptying and a larger bin.", category: "Garbage and Sanitation", subcategory: "Overflowing bin", priority: "Medium", status: "Assigned", address: "8th Cross, Malleshwaram", area: "Malleshwaram", lat: 13.0035, lng: 77.5648, daysAgo: 8, department: "Solid Waste Management" },
+  { idNum: 7, title: "Broken footpath slabs near the bus stop", description: "Footpath slabs are broken and tilted, forcing pedestrians onto the road during peak traffic.", category: "Roads and Potholes", subcategory: "Damaged footpath", priority: "Medium", status: "Verified", address: "MG Road, near Trinity Circle", area: "MG Road", lat: 12.9733, lng: 77.6197, daysAgo: 9, department: "Roads & Infrastructure" },
+  { idNum: 8, title: "Sewage overflow after every rain", description: "Our street floods after even light rain because the drains are silted. Water enters ground-floor homes.", category: "Drainage and Sewage", subcategory: "Waterlogging", priority: "High", status: "Resolved", address: "5th Block, Rajajinagar", area: "Rajajinagar", lat: 12.99, lng: 77.552, daysAgo: 20, department: "Drainage & Sewerage", resolvedDays: 8 },
+  { idNum: 9, title: "Garbage dumped in empty plot", description: "People are dumping construction waste and garbage in the empty plot next to our homes. It has become a mosquito breeding site.", category: "Garbage and Sanitation", subcategory: "Illegal dumping", priority: "Medium", status: "Resolved", address: "Phase 1, Electronic City", area: "Electronic City", lat: 12.8452, lng: 77.66, daysAgo: 18, department: "Solid Waste Management", resolvedDays: 6 },
+  { idNum: 11, title: "Traffic signal not working at peak hour", description: "The signal goes dark every evening peak hour and traffic becomes chaotic at this busy junction.", category: "Traffic and Road Safety", subcategory: "Signal not working", priority: "High", status: "Resolved", address: "MG Road, near Anil Kumble Circle", area: "MG Road", lat: 12.9755, lng: 77.606, daysAgo: 16, department: "Traffic Engineering", resolvedDays: 5 },
+  { idNum: 13, title: "Broken park bench and damaged fence", description: "Two benches in the children's park are broken and a section of the fence is missing, letting stray dogs enter the play area.", category: "Public Property Damage", subcategory: "Broken bench", priority: "Low", status: "Resolved", address: "Cubbon Park side gate, MG Road", area: "MG Road", lat: 12.9763, lng: 77.5929, daysAgo: 15, department: "Parks & Public Property", resolvedDays: 7 },
+  { idNum: 14, title: "Road dug up and left unfinished", description: "A section of road was dug up for cable work a month ago and never restored. The loose gravel is dangerous for two-wheelers.", category: "Roads and Potholes", subcategory: "Broken road surface", priority: "High", status: "Reopened", address: "2nd Stage, Rajajinagar", area: "Rajajinagar", lat: 12.988, lng: 77.555, daysAgo: 14, department: "Roads & Infrastructure" },
+  { idNum: 15, title: "Flickering streetlight all night", description: "The streetlight flickers continuously and makes a buzzing sound. It is disturbing residents and may be a fire risk.", category: "Streetlight Problems", subcategory: "Flickering light", priority: "Medium", status: "Resolved", address: "7th Block, Jayanagar", area: "Jayanagar", lat: 12.927, lng: 77.583, daysAgo: 13, department: "Electrical & Streetlighting", resolvedDays: 6.2 },
+  { idNum: 16, title: "Missed garbage collection for a week", description: "Door-to-door collection has not come for a week and household waste is piling up at every gate.", category: "Garbage and Sanitation", subcategory: "Missed collection", priority: "Medium", status: "Resolved", address: "6th Block, Koramangala", area: "Koramangala", lat: 12.934, lng: 77.62, daysAgo: 12, department: "Solid Waste Management", resolvedDays: 8 },
+  { idNum: 17, title: "Open manhole on the footpath", description: "A manhole cover is missing on the footpath near the school. Children walk this way every morning.", category: "Drainage and Sewage", subcategory: "Open manhole", priority: "Urgent", status: "Verified", address: "15th Cross, Malleshwaram", area: "Malleshwaram", lat: 13.006, lng: 77.57, daysAgo: 3, department: "Drainage & Sewerage" },
+  { idNum: 18, title: "No zebra crossing near school", description: "There is no zebra crossing or speed breaker near the school gate. Children cross a busy road every morning.", category: "Traffic and Road Safety", subcategory: "Dangerous junction", priority: "High", status: "Submitted", address: "Phase 2, Electronic City", area: "Electronic City", lat: 12.848, lng: 77.682, daysAgo: 2 },
 ];
 
 function seed(store: Store) {
@@ -103,7 +96,7 @@ function seed(store: Store) {
   store.complaints = DEMO_COMPLAINTS.map((d, i) => {
     const reporter = DEMO_REPORTERS[i % DEMO_REPORTERS.length];
     const created = new Date(now - d.daysAgo * 86400000);
-    const id = `CT-2026-${String(i + 1).padStart(4, "0")}`;
+    const id = `CT-2026-${String(d.idNum).padStart(4, "0")}`;
     return {
       id,
       title: d.title,
@@ -114,13 +107,15 @@ function seed(store: Store) {
       reporterName: reporter.name,
       reporterEmail: reporter.email,
       address: d.address,
+      area: d.area,
+      subcategory: d.subcategory,
       lat: d.lat,
       lng: d.lng,
       department: d.department,
       images: [],
       resolutionImages: [],
       createdAt: created.toISOString(),
-      updatedAt: new Date(created.getTime() + 3600000).toISOString(),
+      updatedAt: new Date(created.getTime() + (d.resolvedDays ? d.resolvedDays * 86400000 : 3600000)).toISOString(),
       updates: [
         { id: randomUUID(), status: "Submitted", remark: "Complaint submitted by citizen.", by: reporter.name, at: created.toISOString() },
         ...(d.status !== "Submitted"
@@ -194,7 +189,9 @@ export function stats() {
     total: s.complaints.filter((c) => c.department === d).length,
     resolved: s.complaints.filter((c) => c.department === d && c.status === "Resolved").length,
   }));
-  return { total, resolved, inProgress, pending, resolutionRate: total ? Math.round((resolved / total) * 100) : 0, byCategory, byStatus, byDepartment, users: s.users.length };
+  const resolvedList = s.complaints.filter((c) => c.status === "Resolved");
+  const avgResolutionDays = resolvedList.length ? Math.round((resolvedList.reduce((a, c) => a + (+new Date(c.updatedAt) - +new Date(c.createdAt)) / 86400000, 0) / resolvedList.length) * 10) / 10 : 0;
+  return { total, resolved, inProgress, pending, resolutionRate: total ? Math.round((resolved / total) * 100) : 0, byCategory, byStatus, byDepartment, users: s.users.length, areasCovered: 10, departments: 7, avgResolutionDays, beingAddressed: total - resolved - s.complaints.filter((c) => c.status === "Rejected").length };
 }
 
 export function createSession(userId: string): Session {

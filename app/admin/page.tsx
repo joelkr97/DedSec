@@ -112,12 +112,12 @@ export default function AdminPage() {
   if (loading) return <p className="max-w-7xl mx-auto px-4 py-12">Loading admin dashboard…</p>;
   const st = overview?.stats;
   const tabs: { id: Tab; label: string }[] = [
-    { id: "overview", label: "Overview" }, { id: "users", label: "Users" }, { id: "complaints", label: "Complaints" },
+    { id: "overview", label: "Overview" }, { id: "complaints", label: "Complaints" }, { id: "users", label: "Users" },
     { id: "media", label: "Content & Media" }, { id: "settings", label: "Settings" }, { id: "system", label: "System & Logs" }, { id: "messages", label: "Contact Messages" },
   ];
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight text-civic-text">{me?.role === "super_admin" ? "Super Admin Dashboard" : "Administrator Dashboard"}</h1>
       <p className="text-slate-600">Signed in as {me?.name} ({me?.role === "super_admin" ? "Super Admin — sole owner" : "Administrator"}). {me?.role === "super_admin" ? "You have complete control. Your account is protected from demotion, suspension and deletion." : "Some actions (for example granting Super Admin) are reserved for the Super Admin."}</p>
       {error && <p className="bg-red-50 text-red-700 p-3 rounded text-sm mt-4">{error}</p>}
       {msg && <p className="bg-green-50 text-green-800 p-3 rounded text-sm mt-4">{msg}</p>}

@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
   const user = sessionUser();
   if (!user) return NextResponse.json({ error: "Sign in to report an issue." }, { status: 401 });
   const body = await req.json().catch(() => ({}));
-  const { title, description, category, priority, address, landmark, lat, lng, images } = body;
+  const { title, description, category, subcategory, priority, area, address, landmark, lat, lng, images } = body;
   if (!title || !description || !category || !address)
     return NextResponse.json({ error: "Title, description, category and address are required." }, { status: 400 });
   if (!CATEGORIES.includes(category)) return NextResponse.json({ error: "Choose a valid category." }, { status: 400 });
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
   const now = new Date().toISOString();
   const complaint = {
     id: isSupabaseConfigured() ? await sbNextComplaintId().catch(() => nextComplaintId()) : nextComplaintId(), title: String(title).trim(), description: String(description).trim(),
-    category, priority: ["Low", "Medium", "High", "Urgent"].includes(priority) ? priority : "Medium",
+    category, subcategory: subcategory ? String(subcategory) : undefined, area: area ? String(area) : undefined, priority: ["Low", "Medium", "High", "Urgent"].includes(priority) ? priority : "Medium",
     status: "Submitted" as const, reporterName: user.name, reporterEmail: user.email,
     address: String(address).trim(), landmark: landmark ? String(landmark) : undefined,
     lat: typeof lat === "number" ? lat : undefined, lng: typeof lng === "number" ? lng : undefined,

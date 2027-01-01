@@ -39,7 +39,7 @@ export default function ForgotPage() {
     finally { setLoading(false); }
   }
   return (
-    <AuthShell tab="forgot" title="Forgot your password?" subtitle="No problem. Enter your account email, get a recovery code, and set a new password. In demo mode the code is shown on this screen.">
+    <AuthShell tab="forgot" title="Reset Password">
       <div className="mb-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-500">
         <span className={`rounded-full px-3 py-1.5 ${step >= 1 ? "bg-ink-800 text-white" : "bg-slate-100"}`}>1 · Email</span>
         <span aria-hidden>→</span>
@@ -62,11 +62,11 @@ export default function ForgotPage() {
         <form onSubmit={reset} className="mt-4 space-y-4">
           <div>
             <label className="label" htmlFor="code">Recovery code</label>
-            <input id="code" required inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} placeholder="6-digit code" className="field font-mono tracking-widest" />
+            <input id="code" required inputMode="numeric" value={code} onChange={(e) => setCode(e.target.value)} placeholder="XXXX-XXXX-XXXX" className="field font-mono tracking-widest" />
           </div>
           <PasswordField label="New password (at least 8 characters)" value={password} onChange={setPassword} autoComplete="new-password" minLength={8} />
           <PasswordField label="Confirm new password" value={confirm} onChange={setConfirm} autoComplete="new-password" minLength={8} />
-          <button disabled={loading} className="btn-primary w-full !py-3.5">{loading ? "Resetting…" : "Reset password →"}</button>
+          <button disabled={loading} className="btn-primary w-full !py-3.5">{loading ? "Resetting…" : "Reset password"}</button>
           <button type="button" onClick={() => { setStep(1); setMsg(""); }} className="w-full text-sm font-bold text-navy-700 hover:underline">← Use a different email / get a new code</button>
         </form>
       )}

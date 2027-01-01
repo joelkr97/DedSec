@@ -16,6 +16,7 @@ export interface User {
   email: string;
   role: Role;
   department?: string;
+  phone?: string;
   suspended?: boolean;
   createdAt: string;
 }
@@ -39,6 +40,8 @@ export interface Complaint {
   reporterEmail: string;
   address: string;
   landmark?: string;
+  area?: string;
+  subcategory?: string;
   lat?: number;
   lng?: number;
   department?: string;
@@ -109,14 +112,27 @@ export const CATEGORIES = [
 ];
 
 export const DEPARTMENTS = [
-  "Roads and Infrastructure",
-  "Electrical and Streetlights",
-  "Sanitation and Waste",
+  "Roads & Infrastructure",
+  "Electrical & Streetlighting",
+  "Solid Waste Management",
+  "Drainage & Sewerage",
   "Water Supply",
-  "Drainage",
-  "Public Works",
-  "Traffic Management",
+  "Parks & Public Property",
+  "Traffic Engineering",
 ];
+
+export const AREAS = ["MG Road","Koramangala","Indiranagar","Whitefield","Hebbal","Jayanagar","Malleshwaram","Electronic City","Yelahanka","Rajajinagar"];
+
+export const CATEGORY_META: Record<string, { color: string; icon: string; description: string; department: string; subcategories: string[] }> = {
+  "Roads and Potholes": { color: "#b45309", icon: "🚧", description: "Potholes, broken surfaces, footpaths and road damage.", department: "Roads & Infrastructure", subcategories: ["Pothole","Broken road surface","Damaged footpath","Road cave-in","Missing road markings"] },
+  "Streetlight Problems": { color: "#ca8a04", icon: "💡", description: "Non-working, flickering or damaged streetlights.", department: "Electrical & Streetlighting", subcategories: ["Light not working","Flickering light","Damaged pole","Exposed wiring","Entire stretch dark"] },
+  "Garbage and Sanitation": { color: "#15803d", icon: "🗑️", description: "Garbage piles, missed collection and sanitation.", department: "Solid Waste Management", subcategories: ["Garbage pile","Overflowing bin","Missed collection","Illegal dumping","Dead animal removal"] },
+  "Drainage and Sewage": { color: "#0e7490", icon: "🌊", description: "Blocked drains, sewage overflow and waterlogging.", department: "Drainage & Sewerage", subcategories: ["Blocked drain","Sewage overflow","Open manhole","Waterlogging","Foul smell"] },
+  "Water Supply": { color: "#0369a1", icon: "💧", description: "Leaks, burst pipes, low pressure and contamination.", department: "Water Supply", subcategories: ["Pipe leak","Burst main","Low pressure","No supply","Contaminated water"] },
+  "Public Property Damage": { color: "#7c3aed", icon: "🏛️", description: "Damage to parks, benches, walls and public assets.", department: "Parks & Public Property", subcategories: ["Broken bench","Park damage","Wall / fence damage","Playground equipment","Encroachment"] },
+  "Traffic and Road Safety": { color: "#c62f3b", icon: "🚦", description: "Signals, signage, speeding and dangerous junctions.", department: "Traffic Engineering", subcategories: ["Signal not working","Missing signage","Dangerous junction","Speeding hotspot","Broken divider"] },
+  "Other Civic Issues": { color: "#475569", icon: "⚠️", description: "Any other civic problem that needs attention.", department: "Roads & Infrastructure", subcategories: ["Stray animal menace","Noise / nuisance","Tree hazard","Other"] },
+};
 
 export const STATUS_FLOW: ComplaintStatus[] = [
   "Submitted",

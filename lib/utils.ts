@@ -16,19 +16,23 @@ export function timeAgo(iso: string) {
 }
 
 export const STATUS_COLORS: Record<string, string> = {
-  Submitted: "bg-slate-100 text-slate-700",
-  "Under Review": "bg-amber-100 text-amber-800",
-  Verified: "bg-sky-100 text-sky-800",
-  Assigned: "bg-indigo-100 text-indigo-800",
-  "In Progress": "bg-blue-100 text-blue-800",
-  Resolved: "bg-green-100 text-green-800",
-  Rejected: "bg-red-100 text-red-800",
-  Reopened: "bg-orange-100 text-orange-800",
+  Submitted: "bg-[#1d6fe0]/10 text-[#1d6fe0]",
+  "Under Review": "bg-[#b45309]/10 text-[#b45309]",
+  Verified: "bg-[#0e7490]/10 text-[#0e7490]",
+  Assigned: "bg-[#7c3aed]/10 text-[#7c3aed]",
+  "In Progress": "bg-[#d97706]/10 text-[#d97706]",
+  Resolved: "bg-[#178a50]/10 text-[#178a50]",
+  Rejected: "bg-[#c62f3b]/10 text-[#c62f3b]",
+  Reopened: "bg-[#c2410c]/10 text-[#c2410c]",
 };
 
 export const PRIORITY_COLORS: Record<string, string> = {
-  Low: "bg-slate-100 text-slate-700",
-  Medium: "bg-yellow-100 text-yellow-800",
-  High: "bg-orange-100 text-orange-800",
-  Urgent: "bg-red-100 text-red-800",
+  Low: "bg-[#5b6b7e]/10 text-[#5b6b7e]",
+  Medium: "bg-[#1d6fe0]/10 text-[#1d6fe0]",
+  High: "bg-[#b45309]/10 text-[#b45309]",
+  Urgent: "bg-[#c62f3b]/10 text-[#c62f3b]",
+};
+export const STATUS_DOTS: Record<string, string> = {
+  Submitted: "#1d6fe0", "Under Review": "#b45309", Verified: "#0e7490", Assigned: "#7c3aed",
+  "In Progress": "#d97706", Resolved: "#178a50", Rejected: "#c62f3b", Reopened: "#c2410c",
 };

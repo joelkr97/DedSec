@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AuthShell, ErrorBox, PasswordField, useAuthStatus } from "@/components/AuthShell";
+import { AuthShell, DemoCitizenCard, ErrorBox, PasswordField, SuperAdminSetupCard } from "@/components/AuthShell";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -11,7 +11,6 @@ export default function LoginPage() {
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const status = useAuthStatus();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setError(""); setCode(""); setLoading(true);
@@ -27,13 +26,8 @@ export default function LoginPage() {
     finally { setLoading(false); }
   }
   return (
-    <AuthShell tab="login" title="Welcome back" subtitle="Sign in with your email and password. Citizens go to their dashboard; the admin goes straight to the Admin Dashboard.">
-      {status && !status.adminClaimed && (
-        <div className="mb-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
-          <p className="font-bold">First time here, Joel? Admin setup is still open.</p>
-          <p className="mt-1">Don&apos;t login yet — there is no admin password until you create it. Go to <Link href="/auth/register" className="font-bold underline">Register</Link>, enter <strong>joelkazhudadiyil@gmail.com</strong>, choose your password, and you will land directly in the Admin Dashboard.</p>
-        </div>
-      )}
+    <AuthShell tab="login" title="Welcome Back">
+      <SuperAdminSetupCard />
       <form onSubmit={submit} className="space-y-4">
         <ErrorBox error={error} code={code} />
         <div>
@@ -45,9 +39,9 @@ export default function LoginPage() {
           <span className="text-slate-500">Stay signed in for 7 days</span>
           <Link href="/auth/forgot" className="font-bold text-navy-700 hover:underline">Forgot password?</Link>
         </div>
-        <button disabled={loading} className="btn-primary w-full !py-3.5 text-base">{loading ? "Signing in…" : "Login →"}</button>
-        <p className="text-center text-sm text-slate-600">New to CivicTrack? <Link href="/auth/register" className="font-bold text-navy-700 hover:underline">Create an account</Link></p>
+        <button disabled={loading} className="btn-primary w-full !py-3 text-base">{loading ? "Signing in…" : "Login"}</button>
       </form>
+      <DemoCitizenCard />
     </AuthShell>
   );
 }
