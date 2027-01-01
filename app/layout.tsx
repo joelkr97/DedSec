@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "CivicTrack — Your City. Your Voice. A Better Tomorrow.",
+  viewport: "width=device-width, initial-scale=1",
   description: "Report civic issues, track their progress and help build cleaner, safer and better communities.",
 };
 

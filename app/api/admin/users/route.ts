@@ -7,7 +7,7 @@ export async function GET() {
   const user = sessionUser();
   if (!user || !["admin", "super_admin"].includes(user.role)) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
   const s = getStore();
-  return NextResponse.json({ users: s.users.map(publicUser), sessions: s.sessions });
+  return NextResponse.json({ users: s.users.map(publicUser), sessions: s.sessions.map((x) => ({ userId: x.userId, createdAt: x.createdAt })) });
 }
 
 export async function POST(req: NextRequest) {

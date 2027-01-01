@@ -84,7 +84,7 @@ Notifications (`/notifications`) · About (`/about`) · Contact (`/contact`).
 > PostgreSQL (`lib/supabase-data.ts`) and images can be uploaded to Supabase
 > Storage; the demo in-memory store is the fallback if a Supabase call fails.
 > Authentication/sessions in this build use the app's own server-side store
-> with SHA-256 salted password hashes (no passwords are ever stored in plain
+> with scrypt salted password hashes (no passwords are ever stored in plain
 > text). The `profiles` table in the migrations references Supabase Auth users,
 > so moving auth to Supabase Auth is a documented next step — it is not
 > silently claimed as done.

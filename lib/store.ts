@@ -1,4 +1,4 @@
-import { randomUUID, createHash, randomBytes } from "crypto";
+import { randomUUID, randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import {
   AuditLog,
   CATEGORIES,
@@ -42,7 +42,15 @@ declare global {
 }
 
 export function hashPassword(password: string, salt: string) {
-  return createHash("sha256").update(salt + ":" + password).digest("hex");
+  return scryptSync(password, salt, 64).toString("hex");
+}
+export function verifyPassword(password: string, salt: string, expectedHash: string) {
+  const actual = Buffer.from(hashPassword(password, salt), "hex");
+  const expected = Buffer.from(expectedHash, "hex");
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+}
+export function superAdminClaimed() {
+  return getStore().users.some((u) => u.role === "super_admin");
 }
 
 export function newSalt() {

@@ -1,5 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-body { @apply bg-slate-50 text-slate-900; }
+body { @apply bg-paper text-slate-900 antialiased; }
 .leaflet-container { z-index: 0; }
+::selection { background:#f2b705; color:#08241f; }
+:focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-800 px-6 py-3 font-semibold text-white transition hover:bg-ink-700 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-accent { @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-3 font-semibold text-ink-900 transition hover:bg-accent-400 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-800/25 bg-white px-6 py-3 font-semibold text-ink-900 transition hover:border-ink-800; }
+  .field { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base shadow-sm transition placeholder:text-slate-400 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-600/25; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink-900; }
+  .card { @apply rounded-2xl border border-ink-900/10 bg-white shadow-card; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.22em] text-navy-700; }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }

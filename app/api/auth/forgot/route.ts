@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
   const cleanEmail = String(email || "").trim().toLowerCase();
   const s = getStore();
   const user = s.users.find((u) => u.email === cleanEmail);
-  if (!user) return NextResponse.json({ error: "No account found with that email." }, { status: 404 });
+  if (!user) return NextResponse.json({ error: "No account found with this email, so there is no password to reset. If this is the admin email and setup was never done, use Register to create the Super Admin account.", code: "no_account" }, { status: 404 });
   const code = String(Math.floor(100000 + Math.random() * 900000));
   s.recoveryCodes[cleanEmail] = { code, expiresAt: Date.now() + 15 * 60 * 1000 };
   logAudit(cleanEmail, "Password reset requested", "A recovery code was generated.", "info");
