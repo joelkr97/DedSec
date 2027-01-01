@@ -1,156 +1,154 @@
-import Link from "next/link";
-import { Building2, CheckCircle2, ClipboardList, Eye, MapPin, ShieldCheck } from "lucide-react";
-import { getStore, stats } from "@/lib/store";
-import { CATEGORIES, CATEGORY_META } from "@/lib/types";
-import ComplaintCard from "@/components/ComplaintCard";
-import { CategoryIcon } from "@/components/Icons";
+'use client';
+import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { DEFAULTS, PRESETS, type CharacterParams } from '@/lib/params';
+import type { ViewName } from '@/components/CharacterScene';
 
-export const dynamic = "force-dynamic";
+const CharacterScene = dynamic(() => import('@/components/CharacterScene'), { ssr: false });
 
-// Home matched section-by-section to the original in-app CivicTrack
-// (the version in the PPT/report screenshots).
-export default function Home() {
-  const s = getStore();
-  const st = stats();
-  const recent = [...s.complaints].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).slice(0, 6);
-  const statCards: Array<[string, string]> = [
-    [`${st.total}`, "Complaints filed"],
-    [`${st.resolved}`, "Resolved"],
-    [`${st.resolutionRate}%`, "Resolution rate"],
-    [`${st.avgResolutionDays} days`, "Avg. resolution time"],
-    [`${st.areasCovered}`, "Areas covered"],
-    [`${st.departments}`, "Departments"],
-  ];
-  const steps = [
-    { icon: ClipboardList, title: "Report the issue", text: "Describe the problem, add photographs, and pin the location with GPS or on the map." },
-    { icon: ShieldCheck, title: "Verification & assignment", text: "Administrators verify the complaint and assign it to the right department." },
-    { icon: Building2, title: "Department action", text: "Department staff accept the work, add remarks, and upload before/after evidence." },
-    { icon: CheckCircle2, title: "Track to resolution", text: "Follow the tracking timeline and get notifications at every status change." },
-  ];
+const SWATCHES: Record<string, string[]> = {
+  jeans: ['#2e4a73', '#14161c', '#5b7fa6', '#3c3f45', '#6b4a2f', '#7a2436'],
+  top: ['#e8e2d6', '#c1272d', '#14161c', '#1f6f5b', '#d8b36a', '#33548f'],
+  hairColor: ['#241612', '#0d0d10', '#5a3620', '#a66a35', '#c9ccd4', '#7a2436'],
+  skin: ['#8a5638', '#a96f47', '#c98a64', '#dfa97e', '#f0c39c'],
+};
+
+function Slider({ label, k, min, max, step, p, set, fmt }: any) {
   return (
-    <div className="mx-auto max-w-[1376px] px-4 py-6 sm:py-8">
-      {/* Hero: navy text left, aerial city photograph right, hard seam */}
-      <section className="grid overflow-hidden rounded-3xl bg-civic-navy text-white lg:grid-cols-2">
-        <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
-          <span className="chip w-fit bg-civic-yellow text-[0.68rem] text-civic-navy">PUBLIC GRIEVANCE &amp; CIVIC ISSUE REPORTING</span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight lg:text-5xl">
-            Your City. Your Voice. <span className="text-civic-yellow">A Better Tomorrow.</span>
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-[#c3d4e6]">
-            Report civic issues, track their progress and help build cleaner, safer and better communities.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/report" className="btn-accent !px-6 !py-[0.85rem] text-base">+ Report an Issue</Link>
-            <Link href="/issues" className="inline-flex items-center gap-2 rounded-[10px] border border-white/40 px-6 py-[0.85rem] text-base font-semibold hover:bg-white/10">
-              <Eye size={18} aria-hidden /> Explore Reported Issues
-            </Link>
-          </div>
-          <p className="mt-5 text-sm text-[#93a9c0]">Potholes · Streetlights · Garbage · Drainage · Water supply · Traffic safety</p>
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/hero-city.jpg" alt="Aerial view of a dense Indian city neighbourhood" className="h-full min-h-[260px] w-full object-cover" />
-      </section>
+    <label className="block">
+      <span className="mb-1.5 flex items-baseline justify-between text-[13px]">
+        <span className="text-slate-300">{label}</span>
+        <span className="font-mono text-[12px] text-amber-200/90">{fmt ? fmt(p[k]) : Number(p[k]).toFixed(2)}</span>
+      </span>
+      <input type="range" min={min} max={max} step={step} value={p[k]} onChange={e => set(k, Number(e.target.value))} aria-label={label} />
+    </label>
+  );
+}
 
-      {/* Live stats */}
-      <section className="mt-5" aria-label="Live statistics">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
-          {statCards.map(([value, label]) => (
-            <div key={label} className="card p-4 text-center">
-              <p className="text-2xl font-extrabold tabular-nums text-[#16324d] lg:text-3xl">{value}</p>
-              <p className="mt-1 text-[0.7rem] font-bold uppercase tracking-wide text-civic-dim">{label}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-2 text-xs text-civic-dim">Live counts computed from the complaint database, including labelled demonstration records.</p>
-      </section>
-
-      {/* How it works */}
-      <section id="how-it-works" className="mt-14 scroll-mt-24">
-        <h2 className="text-2xl font-extrabold tracking-tight text-civic-text">How It Works</h2>
-        <p className="mt-1 text-sm text-civic-dim">From a photograph on your street to a verified resolution — with complete transparency.</p>
-        <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="card relative p-5">
-              <span className="absolute right-5 top-4 text-3xl font-extrabold text-[#1e3a52]" aria-hidden>{i + 1}</span>
-              <span className="grid h-[46px] w-[46px] place-items-center rounded-xl bg-civic-navy text-[#9db2c8]" aria-hidden>
-                <Icon size={24} />
-              </span>
-              <h3 className="mt-3 font-bold text-civic-text">{title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-civic-dim">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Categories */}
-      <section className="mt-14">
-        <h2 className="text-2xl font-extrabold tracking-tight text-civic-text">Issue Categories</h2>
-        <p className="mt-1 text-sm text-civic-dim">Choose a category to see live complaints, or start a report in that category.</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((c) => {
-            const meta = CATEGORY_META[c];
-            const count = st.byCategory.find((x) => x.category === c)?.count || 0;
-            return (
-              <div key={c} className="card flex flex-col p-5">
-                <span className="grid h-[46px] w-[46px] place-items-center rounded-xl" style={{ background: `${meta.color}1a` }} aria-hidden>
-                  <CategoryIcon name={meta.icon} size={24} color={meta.color} />
-                </span>
-                <h3 className="mt-3 font-bold text-civic-text">{c}</h3>
-                <p className="mt-1 flex-1 text-sm leading-relaxed text-civic-dim">{meta.description}</p>
-                <p className="mt-3 text-xs font-bold" style={{ color: meta.color }}>{count} {count === 1 ? "complaint" : "complaints"} filed</p>
-                <div className="mt-3 flex gap-2">
-                  <Link href={`/issues?category=${encodeURIComponent(c)}`} className="btn-ghost flex-1 !px-[0.6rem] !py-[0.45rem] text-[0.85rem]">View issues</Link>
-                  <Link href={`/report?category=${encodeURIComponent(c)}`} className="btn-primary flex-1 !px-[0.6rem] !py-[0.45rem] text-[0.85rem]">Report</Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Recent */}
-      <section className="mt-14">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-civic-text">Recent Public Complaints</h2>
-            <p className="mt-1 text-sm text-civic-dim">Demo records are labelled DEMO.</p>
-          </div>
-          <Link href="/issues" className="btn-ghost !px-4 !py-2 text-sm">View all issues</Link>
-        </div>
-        <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{recent.map((c) => <ComplaintCard key={c.id} c={c} />)}</div>
-      </section>
-
-      {/* Why + impact */}
-      <section className="mt-14 grid gap-5 lg:grid-cols-2">
-        <div className="card p-6 sm:p-8">
-          <h2 className="text-2xl font-extrabold tracking-tight text-civic-text">Why CivicTrack?</h2>
-          <ul className="mt-5 space-y-3.5">
-            {[
-              ["Transparent tracking", "Every complaint gets a unique ID and a public status timeline."],
-              ["Evidence-based", "Photographs before and after, with GPS location on the map."],
-              ["Right department, first time", "AI category suggestion routes the issue to the correct department."],
-              ["Measured performance", "Resolution rates and department performance, computed live."],
-            ].map(([t, d]) => (
-              <li key={t} className="flex gap-3">
-                <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-civic-green" aria-hidden />
-                <span><strong className="text-civic-text">{t}.</strong> <span className="text-civic-dim">{d}</span></span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="rounded-2xl bg-civic-navy p-6 text-white sm:p-8">
-          <h2 className="text-2xl font-extrabold tracking-tight">Public impact so far</h2>
-          <div className="mt-6 grid grid-cols-3 gap-4 text-center">
-            <div><p className="text-3xl font-extrabold">{st.resolved}</p><p className="mt-1 text-xs font-bold uppercase tracking-wide text-[#93a9c0]">Issues resolved</p></div>
-            <div><p className="text-3xl font-extrabold">{st.beingAddressed}</p><p className="mt-1 text-xs font-bold uppercase tracking-wide text-[#93a9c0]">Being addressed</p></div>
-            <div><p className="text-3xl font-extrabold text-civic-yellow">{st.resolutionRate}%</p><p className="mt-1 text-xs font-bold uppercase tracking-wide text-[#93a9c0]">Resolution rate</p></div>
-          </div>
-          <p className="mt-6 text-sm leading-relaxed text-[#d7e3f0]">In traditional systems, complaints disappear into files with no visibility. CivicTrack keeps every issue public, tracked and accountable until it is resolved.</p>
-          <Link href="/report" className="btn-accent mt-6">
-            <MapPin size={16} aria-hidden /> Report an issue near you
-          </Link>
-        </div>
-      </section>
+function Swatches({ label, k, p, set }: any) {
+  return (
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between text-[13px]">
+        <span className="text-slate-300">{label}</span>
+        <span className="font-mono text-[12px] text-amber-200/90">{p[k]}</span>
+      </div>
+      <div className="flex items-center gap-2">
+        {SWATCHES[k].map((c: string) => (
+          <button key={c} onClick={() => set(k, c)} aria-label={`${label} ${c}`}
+            className={`h-7 w-7 rounded-full border-2 transition ${p[k] === c ? 'border-amber-300 scale-110' : 'border-white/15 hover:border-white/40'}`}
+            style={{ background: c }} />
+        ))}
+        <input type="color" value={p[k]} onChange={e => set(k, e.target.value)} aria-label={`${label} custom colour`}
+          className="h-7 w-9 cursor-pointer rounded-md border border-white/15 bg-transparent p-0.5" />
+      </div>
     </div>
+  );
+}
+
+export default function Page() {
+  const [p, setP] = useState<CharacterParams>(DEFAULTS);
+  const [playing, setPlaying] = useState(true);
+  const [view, setView] = useState<ViewName>('three-quarter');
+  const [viewTick, setViewTick] = useState(0);
+  const [activePreset, setActivePreset] = useState(0);
+  const set = (k: keyof CharacterParams, v: any) => { setP(prev => ({ ...prev, [k]: v })); setActivePreset(-1); };
+  const code = useMemo(() => {
+    const rows: [string, string][] = [
+      ['jeans', `'${p.jeans}'`], ['top', `'${p.top}'`], ['hair', `'${p.hairColor}'`], ['skin', `'${p.skin}'`],
+      ['hairLength', p.hairLength.toFixed(2)], ['height', p.height.toFixed(2)], ['build', p.build.toFixed(2)],
+      ['stride', p.stride.toFixed(2)], ['speed', p.speed.toFixed(2)], ['armSwing', p.armSwing.toFixed(2)],
+      ['hipSway', p.hipSway.toFixed(2)], ['bounce', p.bounce.toFixed(2)], ['lean', p.lean.toFixed(2)],
+    ];
+    return rows;
+  }, [p]);
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-[1500px] flex-col lg:h-screen lg:flex-row lg:overflow-hidden">
+      {/* viewport */}
+      <section className="relative h-[62vh] shrink-0 overflow-hidden lg:h-auto lg:flex-1"
+        style={{ background: 'radial-gradient(1100px 620px at 50% 18%, #1c2738 0%, #0b0e13 62%)' }}>
+        <CharacterScene params={p} playing={playing} view={view} viewTick={viewTick} />
+        <header className="pointer-events-none absolute left-0 right-0 top-0 flex items-start justify-between p-5 sm:p-7">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-amber-200/80">Codeform Studio</p>
+            <h1 className="mt-1 text-3xl font-extrabold leading-none tracking-tight sm:text-4xl">She is only<br />numbers<span className="text-amber-300">.</span></h1>
+            <p className="mt-2 max-w-[300px] text-[13px] leading-relaxed text-slate-400">No 3D model file. Body, jeans, top and hair are built piece by piece in code. Change a number — she changes.</p>
+          </div>
+          <span className="hidden rounded-full border border-white/15 bg-black/30 px-3 py-1.5 font-mono text-[11px] text-slate-300 sm:block">model file: none</span>
+        </header>
+        <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center gap-2 sm:left-7">
+          <button onClick={() => setPlaying(!playing)} className="rounded-full bg-amber-300 px-5 py-2.5 text-sm font-bold text-black transition hover:bg-amber-200">
+            {playing ? '❚❚ Pause walk' : '▶ Play walk'}
+          </button>
+          {(['front', 'three-quarter', 'side', 'close'] as ViewName[]).map(v => (
+            <button key={v} onClick={() => { setView(v); setViewTick(t => t + 1); }}
+              className={`rounded-full border px-4 py-2.5 text-sm font-medium capitalize backdrop-blur transition ${view === v ? 'border-amber-300/70 bg-amber-300/15 text-amber-100' : 'border-white/15 bg-black/30 text-slate-300 hover:border-white/35'}`}>
+              {v.replace('-', ' ')}
+            </button>
+          ))}
+          <span className="ml-auto hidden font-mono text-[11px] text-slate-500 md:block">drag to orbit · scroll to zoom</span>
+        </div>
+      </section>
+
+      {/* controls */}
+      <aside className="w-full shrink-0 border-t border-white/10 bg-[#0e131c] lg:h-full lg:w-[392px] lg:overflow-y-auto lg:border-l lg:border-t-0">
+        <div className="space-y-7 p-5 sm:p-6">
+          <section>
+            <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.28em] text-slate-400">Reel sequence — presets</h2>
+            <div className="grid grid-cols-2 gap-2">
+              {PRESETS.map((preset, i) => (
+                <button key={preset.name} onClick={() => { setP(prev => ({ ...prev, ...preset.patch })); setActivePreset(i); }}
+                  className={`rounded-xl border p-3 text-left transition ${activePreset === i ? 'border-amber-300/70 bg-amber-300/10' : 'border-white/10 bg-white/[0.03] hover:border-white/25'}`}>
+                  <span className="block text-[13px] font-semibold">{preset.name}</span>
+                  <span className="mt-0.5 block font-mono text-[11px] text-slate-500">{preset.note}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-slate-400">Wardrobe &amp; hair</h2>
+            <Swatches label="Jeans" k="jeans" p={p} set={set} />
+            <Swatches label="Top" k="top" p={p} set={set} />
+            <Swatches label="Hair colour" k="hairColor" p={p} set={set} />
+            <Swatches label="Skin tone" k="skin" p={p} set={set} />
+            <Slider label="Hair length" k="hairLength" min={0} max={1} step={0.01} p={p} set={set} />
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-slate-400">Body — the table of numbers</h2>
+            <Slider label="Height" k="height" min={0.9} max={1.1} step={0.005} p={p} set={set} fmt={(v: number) => `${Math.round(172 * v)} cm`} />
+            <Slider label="Build" k="build" min={0.82} max={1.22} step={0.01} p={p} set={set} />
+          </section>
+
+          <section className="space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-slate-400">Walk — six numbers</h2>
+            <Slider label="Stride" k="stride" min={0} max={1} step={0.01} p={p} set={set} />
+            <Slider label="Speed" k="speed" min={0.3} max={1.8} step={0.01} p={p} set={set} />
+            <Slider label="Arm swing" k="armSwing" min={0} max={1} step={0.01} p={p} set={set} />
+            <Slider label="Hip sway" k="hipSway" min={0} max={1} step={0.01} p={p} set={set} />
+            <Slider label="Bounce" k="bounce" min={0} max={1} step={0.01} p={p} set={set} />
+            <Slider label="Lean" k="lean" min={-0.4} max={0.8} step={0.01} p={p} set={set} />
+          </section>
+
+          <section>
+            <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.28em] text-slate-400">Live parameter table</h2>
+            <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 font-mono text-[12.5px] leading-6 text-slate-300">
+              <span className="text-slate-500">{'// no .glb, no .fbx — just this\n'}</span>
+              <span className="text-sky-300">const</span> she = {'{\n'}
+              {code.map(([k, v]) => <span key={k}>{'  '}<span className="text-slate-400">{k}</span>: <span className="text-amber-200">{v}</span>,{'\n'}</span>)}
+              {'}'}
+            </pre>
+            <button onClick={() => { setP(DEFAULTS); setActivePreset(0); }}
+              className="mt-3 w-full rounded-full border border-white/15 py-2.5 text-sm font-medium text-slate-200 transition hover:border-white/40">
+              Reset to base numbers
+            </button>
+            <p className="mt-4 text-[12px] leading-relaxed text-slate-500">
+              Built entirely from Three.js geometry in code — procedural skin, denim and cloth shading, studio lighting and a numeric walk cycle. Stylised-realistic, not a photoreal human.
+            </p>
+          </section>
+        </div>
+      </aside>
+    </main>
   );
 }
